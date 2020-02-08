@@ -4,7 +4,7 @@ The starter kit is set up to use NPM, but you can switch over to [Yarn](https://
 
  1. [Install] Yarn
  1. Delete the `package-lock.json` file (and, if you've `npm install`ed already, `node_modules/`)
- 1. Edit the entry `"yarn": "please use NPM"` in the `"engines"` section of the `package.lock` file to include the version of Yarn you're using (e.g. `"yarn": "1.21.1"`)
+ 1. Add an entry in the `"engines"` section of the `package.lock` file to include the version of Yarn you're using (e.g. `"yarn": "1.21.1"`)
  1. Run `yarn` to install the dependencies and build the `yarn.lock` file
  1. Update the `scripts` object in `package.json` to use `yarn` instead of `npm` to run commands, e.g. switch `"prebuild": "npm run cleanup",` to `"prebuild": "yarn cleanup",`
  1. _[If using Heroku]_ see [Specifying a Yarn Version] for the changes to make to `app.json`
