@@ -1,6 +1,7 @@
 Welcome to the `starter-kit` wiki!
 
-If you're here because you've got an error, maybe it's something like the below:
+### Common errors
+If you're here because you've got an error, maybe it's one of the following:
 
   - `sh: {rimraf,concurrently}: command not found`: the required dependencies may not be installed, see [[Dev setup#installation]]
   - `EADDRINUSE`: you have something else listening to ports the starter kit wants to use, see [[Dev setup#ports]]
