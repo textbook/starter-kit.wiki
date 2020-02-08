@@ -1,4 +1,4 @@
-Welcome to the starter-kit-cyf wiki!
+Welcome to the `starter-kit` wiki!
 
 If you're here because you've got an error, maybe it's something like the below:
 
