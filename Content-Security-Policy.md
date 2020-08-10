@@ -14,7 +14,7 @@ app.use(helmet({
 			objectSrc: ["'none'"],
 			scriptSrc: ["'self'", "unpkg.com", "polyfill.io"],
 			styleSrc: ["'self'", "https: 'unsafe-inline'"],
-			upgradeInsecureRequests: [],
+			upgradeInsecureRequests: true,
 		},
 	},
 }));
