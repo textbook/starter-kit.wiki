@@ -33,7 +33,7 @@ The following global tools are recommended to simplify development:
 
 **Note** that `npm [run] start` is designed for production use (in e.g. Heroku), so will likely **not** do what you expect if you run it locally; it may run older code, or you may see an error like:
 
-```
+```sh
 $ npm start
 
 > starter-kit@0.0.1 start /path/to/starter-kit
@@ -62,6 +62,27 @@ npm ERR! This is probably not a problem with npm. There is likely additional log
 npm ERR! A complete log of this run can be found in:
 npm ERR!     /path/to/.npm/_logs/2019-12-27T17_38_04_214Z-debug.log
 ```
+
+If you try to directly run the raw source code instead, e.g. `node server/server.js`, you'll get a syntax error on the use of ES6 modules:
+
+```sh
+$ node server/server.js
+(node:53797) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+/Users/jsharpe/workspace/starter-kit/server/server.js:1
+import http from "http";
+^^^^^^
+
+SyntaxError: Cannot use import statement outside a module
+    at wrapSafe (internal/modules/cjs/loader.js:1053:16)
+    at Module._compile (internal/modules/cjs/loader.js:1101:27)
+    at Object.Module._extensions..js (internal/modules/cjs/loader.js:1157:10)
+    at Module.load (internal/modules/cjs/loader.js:985:32)
+    at Function.Module._load (internal/modules/cjs/loader.js:878:14)
+    at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:71:12)
+    at internal/main/run_main_module.js:17:47
+```
+
+The code needs to be built before being started - that happens automatically in e.g. Heroku, and is what `npm run serve` does for you (see [[Architecture]]).
 
 ## Ports
 
