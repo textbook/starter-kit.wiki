@@ -15,6 +15,14 @@ In development mode, Nodemon and the Webpack dev server are used to run the clie
 
 Using a proxy like this gives us *development-production parity*; we don't to add need any special configuration for either client or server to run the app locally.
 
+### Development request lifecycle
+
+The diagram below shows what happens when a page gets loaded in [[Architecture#Development Mode]]: 
+
+![Development mode request/response sequence diagram](https://i.stack.imgur.com/EapmN.png)
+
+*(Generated with https://sequence.davidje13.com/)*
+
 ## Production Mode
 
 In production mode, all of the code is transpiled (using Babel) and the client code is bundled (using Webpack). Express serves both the API endpoints _and_ the bundled client code.
@@ -27,6 +35,14 @@ This usage of `build` and `start` is to match the buildpack process used by e.g.
 - `npm run build` - build the production code from the raw source
 - `npm prune --production` - strip out the development dependencies
 - `npm start` - run the production code
+
+### Production request lifecycle
+
+The diagram below shows what happens when a page gets loaded in [[Architecture#Production Mode]]: 
+
+![Production mode request/response sequence diagram](https://i.stack.imgur.com/VxKbm.png)
+
+*(Generated with https://sequence.davidje13.com/)*
 
 [CORS]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
 [Heroku]: https://devcenter.heroku.com/articles/nodejs-support
