@@ -64,7 +64,6 @@ The code needs to be built before being started - that happens automatically in 
 
 The full version of the starter kit adds the following scripts (mostly related to testing):
 
-- `dev:test`: checks that the dev command can start up correctly, then shuts it down.
 - `e2e`: builds and starts the app in production mode and runs the Cypress tests against it.
 - `e2e:dev`: builds and starts the app in dev mode and runs the Cypress tests against it.
 - `e2e:local`: opens Cypress on the desktop, instead of running it in the background. **Note** *doesn't* start the app.
