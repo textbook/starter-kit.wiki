@@ -1,0 +1,57 @@
+If you're coming from Create React App and have got used to the [custom environment variables][1] feature, note that you can do this yourself with [`dotenv`][3] and Webpack's [`DefinePlugin`][4]. First, install `dotenv`.
+
+```bash
+npm install dotenv  # --save-dev if you're only using it in the client
+```
+
+Next, make sure you add `.env` to the root `.gitignore` so you don't accidentally commit the contents, then create a file named `.env` in the root directory. This file will contain the extra environment variables that you want `dotenv` to load, for example:
+
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=s1mpl3
+```
+
+To load these variables into your client code, make the following changes to `./client/webpack/common.config.js`:
+
+```javascript
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+
+// add these two requires
+const { DefinePlugin } = require("webpack");
+require("dotenv").config();
+
+module.exports = {
+	...,
+	plugins: [
+		new HtmlWebpackPlugin({ ... }),
+                // add this plugin with any env vars you want to define
+		new DefinePlugin({
+			// "process.env.<NAME_IN_APP>": JSON.stringify(process.env.<DOTENV_FILE_NAME>),
+                        "process.env.DB_NAME": JSON.stringify(process.env.DB_NAME),
+                        ...,
+		}),
+	],
+};
+```
+
+You can still use the `REACT_APP_` (or another prefix) convention if you want to, and if you want a more automated loading of some set of environment variables you could borrow from [CRA's implementation][2], e.g.:
+
+```javascript
+const prefix = "REACT_APP_";
+
+const varsToDefine = Object
+	.keys(process.env)
+	.filter((key) => key.startsWith(prefix))
+        .reduce((env, key) => ({
+                ...env,
+		[`process.env.${key.slice(prefix.length)}`]: JSON.stringify(process.env[key]),
+	}), {});
+```
+
+Now any env var prefixed with `REACT_APP_` in your `dotenv` file (e.g. `REACT_APP_CLIENT_KEY=123`) will be available in your client code *without* that prefix (e.g. `process.env.CLIENT_KEY`). You can tweak this recipe as needed.
+
+  [1]: https://create-react-app.dev/docs/adding-custom-environment-variables/
+  [2]: https://github.com/facebook/create-react-app/blob/5bd6e73047ef0ccd2f31616255c79a939d6402c4/packages/react-scripts/config/env.js#L67-L73
+  [3]: https://www.npmjs.com/package/dotenv
+  [4]: https://webpack.js.org/plugins/define-plugin/
