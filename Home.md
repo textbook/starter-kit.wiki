@@ -12,6 +12,7 @@ If you're here because you've got an error, maybe it's one of the following:
 | `Two different lockfiles found: package-lock.json and yarn.lock` | You're mixing two different package managers, NPM and Yarn. | See [[Yarn]] if you want to switch or make everyone stick with NPM. |
 | `No 'Access-Control-Allow-Origin' header is present on the requested resource.` | You're making absolute requests (e.g. `"http://localhost:3100/api/something"`) to the server, which don't go via the dev server's proxy (see [[Architecture]]). | This starter kit is set up to use *relative* routes between the frontend and the backend (this avoids CORS and configuration issues in production), access e.g. `"/api/something"` instead. |
 | `Refused to load` something `because it violates the following Content Security Policy directive` | Helmet isn't configured correctly and is blocking some of your resources. | See [[Content Security Policy]]. |
-| Frontend is stuck on "Loading..." | This happens if the request to the backend `/api` endpoint fails. If you're using the [CYF fork][1], you may not have a database running. | See [[MongoDB]] |
+| Frontend is stuck on "Loading..." | This happens if the request to the backend `/api` endpoint fails. If you're using the [CYF fork][1], you may not have a database running. | See [[MongoDB]]. |
+| I'm using `dotenv` but `process.env.<SOMETHING>` is `undefined` in the React app code | Not all Create React App features are implemented here, including the `REACT_APP_` env var autoloading. | See [[Client environment variables]]. |
 
   [1]: https://github.com/CodeYourFuture/cyf-final-project-starter-kit
