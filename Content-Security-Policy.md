@@ -20,7 +20,7 @@ app.use(helmet({
 }));
 ```
 
-Note that the Cypress end-to-end tests did not detect this regression because it strips the Content-Security-Policy headers.
+Note that the end-to-end tests did not detect this regression because Cypress strips the Content-Security-Policy headers.
 
   [1]: https://www.npmjs.com/package/helmet
   [2]: https://github.com/helmetjs/helmet/blob/master/CHANGELOG.md#400---2020-08-02
