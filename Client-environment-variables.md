@@ -1,4 +1,6 @@
-If you're coming from Create React App and have got used to the [custom environment variables][1] feature, note that you can do this yourself with [`dotenv`][3] and Webpack's [`DefinePlugin`][4]. First, install `dotenv`.
+If you're coming from Create React App and have got used to the [custom environment variables][1] feature, you can do this yourself with [`dotenv`][3] and Webpack's [`DefinePlugin`][4]. **Note** that per [my blog post][5], however, I would generally recommend run time rather than build time configuration wherever possible.
+
+First, install `dotenv`.
 
 ```bash
 npm install dotenv  # --save-dev if you're only using it in the client
@@ -65,3 +67,4 @@ Note that the `.env` file is only for local development. You'll also need to set
   [2]: https://github.com/facebook/create-react-app/blob/5bd6e73047ef0ccd2f31616255c79a939d6402c4/packages/react-scripts/config/env.js#L67-L73
   [3]: https://www.npmjs.com/package/dotenv
   [4]: https://webpack.js.org/plugins/define-plugin/
+  [5]: https://blog.jonrshar.pe/2020/Sep/19/spa-config.html
