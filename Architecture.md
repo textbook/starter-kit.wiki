@@ -3,7 +3,7 @@ This starter kit is designed to create a monolithic web application. Why? Having
 - Dev setup - clone a single repo and you're ready to go;
 - Routing - no need for [CORS] configuration or service discovery to connect the frontend and backend (see [my blog post](https://blog.jonrshar.pe/2020/Sep/19/spa-config.html) for more information on configuring single-page apps);
 - CI/CD - no need for synchronising between multiple repos; and
-- Code consistency - a single set of ESLint and Babel configuration, so you can use the same language features and layout throughout.
+- Code consistency - a single set of ESLint and Babel configuration, so you can use the same language features and code style throughout.
 
 There are other ways to build apps with different trade-offs, e.g. microservice architectures have grown in popularity, but this is often a sensible starting point.
 
