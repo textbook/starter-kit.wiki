@@ -1,7 +1,7 @@
 In short:
 
  - Because the development dependencies are stripped out, anything you need Express to access at runtime **must** be a production dependency; and
- - To keep the build size small (Heroku has a [slug size limit][1] of 500Mb, the Cloud Foundry [manifest][2] sets a 128Mb quota), anything that's *not* needed by Express at runtime **should** be a development dependency.
+ - To keep the build size small (Heroku has a [slug size limit][1] of 500Mb, the Cloud Foundry [manifest][2] sets a 256Mb quota), anything that's *not* needed by Express at runtime **should** be a development dependency.
 
 ## Build process
 
