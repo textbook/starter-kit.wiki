@@ -12,7 +12,7 @@ Whenever you commit to master (or e.g. merge a [pull request]) it will get autom
 
 ## Cloud Foundry
 
-You can deploy the production build of the app to Cloud Foundry, e.g. signing up for a free account with https://run.pivotal.io/ or https://developer.swisscom.com/. 
+You can deploy the production build of the app to Cloud Foundry, e.g. signing up for a free account with https://www.ibm.com/cloud/cloud-foundry. 
 
  - Install the [Cloud Foundry CLI](https://github.com/cloudfoundry/cli) and use `cf login` to connect to your account
 
