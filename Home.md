@@ -1,4 +1,7 @@
-Welcome to the `starter-kit` wiki!
+Welcome to the `starter-kit` wiki! If you're new to this kit, you might find the following pages useful to get a high-level idea of how it fits together:
+
+- [[Structure]]
+- [[Architecture]]
 
 ### Common errors
 If you're here because you've got an error, maybe it's one of the following:
