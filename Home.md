@@ -3,6 +3,8 @@ Welcome to the `starter-kit` wiki! If you're new to this kit, you might find the
 - [[Structure]]
 - [[Architecture]]
 
+If you're a Code Your Future trainee or instructor, there's a channel on the CYF Slack for discussion, feedback or questions: `#cyf-full-stack-starter-kit` (but please do read the material here first!)
+
 ### Common errors
 If you're here because you've got an error, maybe it's one of the following:
 
