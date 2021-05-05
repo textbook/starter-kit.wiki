@@ -14,7 +14,7 @@ For more detail, see below.
         - `pages/` - contains the components representing different pages within the site, currently just `About.js` and `Home.js`
         - `App.js` - this is the root component of the app, where the React Router switch that chooses between the pages can be found; new page routes can be added here
         - `index.js` - mounts the root component in a router context and renders it in the DOM. 
-    - `webpack/` - Webpack configuration for building the client-side app in development and production modes
+    - `webpack/` - [Webpack](https://webpack.js.org/) configuration for building the client-side app in development and production modes
 - `server/` - the crucial file in the server directory is `api.js`, where the Express router that defines the API routes is created. To facilicate _push-state routing_ (the React Router client-side pages) in production mode, all API routes are mounted at `/api`, so `router.get("/", ...)` defines the handler for `GET /api`. Other methods and routes can be added here, all relative to that top-level `/api` endpoint.
 
     Other files in that directory are:
