@@ -20,7 +20,11 @@ For more detail, see below.
     Other files in that directory are:
  
     - `app.js` - creates and configures an Express application object with appropriate middleware, including mounting the router described above and serving the client files for production mode 
-    - `middleware.js` - provides various [Express middleware](https://expressjs.com/en/guide/using-middleware.html) factories for use in `app.js`
+    - `middleware.js` - provides various [Express middleware](https://expressjs.com/en/guide/using-middleware.html) factories for use in `app.js`:
+        - `configuredHelmet` - provides a configured version of the helmet middleware to set the right [[Content Security Policy]]
+        - `httpsOnly` - redirects the user to `https://your.site/path` if they try to access `http://your.site/path`, to make sure they have a secure connection
+        - `logErrors` - if there's an unhandled error, this logs it to the server console and responds 500 Internal Server Error to the request
+        - `pushStateRouting` - provides the client app `index.html` to any GET request that isn't to an API endpoint, allowing client-side pages using e.g. React Router
     - `server.js` - imports and starts the app on the configured port (either the value of the `PORT` environment variable or the default, 3000)
 
 ## Full version
