@@ -11,7 +11,7 @@ The following global tools are recommended to simplify development:
 
  1. [Clone](https://help.github.com/en/articles/cloning-a-repository-from-github) the new repository to your local machine.
 
- 2. `cd` into the repository's directory on your local machine. You can run `git status` to check you're in the right place, it should say something like
+ 1. `cd` into the repository's directory on your local machine. You can run `git status` to check you're in the right place, it should say something like
     ```
     On branch master
     Your branch is up to date with 'origin/master'.
@@ -27,9 +27,17 @@ The following global tools are recommended to simplify development:
 
         If you trust the repo, you can run `direnv allow` as suggested.
 
- 3. Install the dependencies by running `npm install`; this will create a `node_modules/` directory and fill it with the requirements specified in `package.json` and `package-lock.json`.
+ 1. Install the dependencies by running `npm install`; this will create a `node_modules/` directory and fill it with the requirements specified in `package.json` and `package-lock.json`.
 
- 4. Run the app using either `npm run dev` (developer mode, with watching/reloading of your code as you make changes) or `npm run serve` (production mode, to check what will actually get deployed) - see [[Scripts]] for more details.
+ 1. Run the app using either `npm run dev` (developer mode, with watching/reloading of your code as you make changes) or `npm run serve` (production mode, to check what will actually get deployed) - see [[Scripts]] for more details.
+
+ 1. While one of those two scripts is running, visit <http://localhost:3000> to see the app:
+
+    [![][1]][1]
+
+    If you see any errors, or the site doesn't look like the image above, check out [[Home#Common errors]].
+
+  [1]: https://user-images.githubusercontent.com/785939/117134566-a551bc00-ad9d-11eb-9db3-c1cfbcfed715.png
 
 ## Ports
 
