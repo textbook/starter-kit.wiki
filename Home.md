@@ -14,7 +14,7 @@ If you're here because you've got an error, maybe it's one of the following:
 
 | Error | Reason | Solution |
 |---|---|---|
-| `sh: {rimraf,concurrently}: command not found` | The required dependencies are not installed. | See [[Dev setup#installation]] |
+| `sh: <package>: command not found` or `<package> is not recognized as an internal or external command, operable program or batch file` (usually `<package>` will be `concurrently` or `rimraf`) | The required dependencies are not installed. | See [[Dev setup#installation]] |
 | `EADDRINUSE` | You have something else listening to ports (3000, maybe also 3100) the starter kit wants to use. | See [[Dev setup#ports]] |
 | `Error: Cannot find module 'path/to/dist/server.js'` | You're trying to run the `start` script and start the production server without having built the app. | Don't run `npm [run] start` locally, see the [[Scripts]]. |
 | `SyntaxError: Cannot use import statement outside a module` | You're trying to run the raw source code, rather than the transpiled output, e.g. using `node server/server.js`. | Don't try to run the source code directly, see [[Scripts]]. |
