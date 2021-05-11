@@ -34,3 +34,4 @@ The full version of the starter kit also includes the following:
 - `__mocks__/` - a trivial file mock is provided to cover for CSS or image assets imported into React components, see the `moduleNameMapper` in [`jest.config.js`](https://github.com/textbook/starter-kit/blob/master/jest.config.js) and e.g. [Using [Jest] with Webpack](https://jestjs.io/docs/webpack)
 - `bin/` - scripts for various tasks, see [`bin/README.md`](https://github.com/textbook/starter-kit/blob/master/bin/README.md)
 - `e2e/` - files for the Cypress end-to-end tests, using their [suggested folder structure](https://docs.cypress.io/guides/core-concepts/writing-and-organizing-tests#Folder-Structure); the tests themselves are in `e2e/integration/`
+- `server/static/` - only used to test the handling of static files and push-state routing, `dist/static/` will contain the bundled React client
