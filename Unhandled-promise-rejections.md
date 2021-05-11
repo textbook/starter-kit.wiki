@@ -73,7 +73,7 @@ There are various ways ways to solve this, either:
     const asyncHandler = (handler) => (req, res, next) => handler(req, res, next).catch((err) => next(err));
     ```
 
-    then wrap every `async` handler with this function:
+    (or use a pre-built one like [`express-async-handler`](https://www.npmjs.com/package/express-async-handler)) then wrap every `async` handler with this function:
     ```javascript
     router.get("/endpoint", asyncHandler(async (req, res, next) => {
       const result = await something();
