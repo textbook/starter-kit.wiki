@@ -7,7 +7,7 @@ or if you just want to get going:
 
 - [[Dev setup#Installation]]
 
-If you're a Code Your Future trainee or instructor, there's a channel on the CYF Slack for discussion, feedback or questions: `#cyf-full-stack-starter-kit` (but please do read the material here first!)
+If you're a Code Your Future trainee or instructor, there's a channel on the CYF Slack for discussion, feedback or questions: [`#cyf-full-stack-starter-kit`][3] (but please do read the material here first!)
 
 ### Common errors
 If you're here because you've got an error, maybe it's one of the following:
@@ -23,8 +23,9 @@ If you're here because you've got an error, maybe it's one of the following:
 | `Refused to load` something `because it violates the following Content Security Policy directive` | Helmet isn't configured correctly and is blocking some of your resources. | See [[Content Security Policy]]. |
 | Frontend is stuck on "Loading..." | This happens if the request to the backend `/api` endpoint fails. If you're using the [CYF fork][1], you may not have a database running. | See [[MongoDB]]. |
 | I'm using `dotenv` but `process.env.<SOMETHING>` is `undefined` in the React app code | Not all Create React App features are implemented here, including the `REACT_APP_` env var autoloading. | See [[Client environment variables]]. |
-| `UnhandledPromiseRejection` (Node >= 15) or `UnhandledPromiseRejectionWarning` (Node < 15) | Somewhere, most likely in one of your Express handler functions, there's rejected promise that isn't being handled correctly. | See [[Unhandled promise rejections]]. |
-| **None of the above** | | Open an [issue][2] |
+| `UnhandledPromiseRejection` (Node >= 15) or `UnhandledPromiseRejectionWarning` (Node < 15) | Somewhere, most likely in one of your Express handler functions, there's a rejected promise that isn't being handled correctly. | See [[Unhandled promise rejections]]. |
+| **None of the above** | | Open an [issue][2]. |
 
   [1]: https://github.com/CodeYourFuture/cyf-final-project-starter-kit
   [2]: https://github.com/textbook/starter-kit/issues/new/choose
+  [3]: https://codeyourfuture.slack.com/archives/C021ATWS9A5
