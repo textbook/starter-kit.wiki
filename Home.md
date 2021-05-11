@@ -24,6 +24,7 @@ If you're here because you've got an error, maybe it's one of the following:
 | Frontend is stuck on "Loading..." | This happens if the request to the backend `/api` endpoint fails. If you're using the [CYF fork][1], you may not have a database running. | See [[MongoDB]]. If you have MongoDB running or don't need it, check the server logs for the other common errors listed here. |
 | I'm using `dotenv` but `process.env.<SOMETHING>` is `undefined` in the React app code | Not all Create React App features are implemented here, including the `REACT_APP_` env var autoloading. | See [[Client environment variables]]. |
 | `UnhandledPromiseRejection` (Node >= 15) or `UnhandledPromiseRejectionWarning` (Node < 15) | Somewhere, most likely in one of your Express handler functions, there's a rejected promise that isn't being handled correctly. | See [[Unhandled promise rejections]]. |
+| `error: database "cyf" does not exist` | You're using Postgres on localhost (not via `DATABASE_URL`) but haven't created the appropriate database. | Run `createdb cyf`. |
 | **None of the above** | | Open an [issue][2]. |
 
   [1]: https://github.com/CodeYourFuture/cyf-final-project-starter-kit
