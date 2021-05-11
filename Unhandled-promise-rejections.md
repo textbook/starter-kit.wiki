@@ -1,5 +1,7 @@
 ## Problem
 
+### Server
+
 You may see problems with an "unhandled promise rejection" in your server code. In Node < 15 this will show an error in the server logs and warn that this is deprecated:
 ```
 [server] (node:28274) UnhandledPromiseRejectionWarning: <error>
@@ -7,7 +9,7 @@ You may see problems with an "unhandled promise rejection" in your server code. 
 [server] (node:28274) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 2)
 [server] (node:28274) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
 ```
-In Node >= 15 (the _"in the future"_ mentioned above) this will crash your app:
+In Node >= 15 (the _"future"_ mentioned above) this will crash your app:
 ```
 [server] [UnhandledPromiseRejection: This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason <error>.] {
 [server]   code: 'ERR_UNHANDLED_REJECTION'
@@ -15,6 +17,16 @@ In Node >= 15 (the _"in the future"_ mentioned above) this will crash your app:
 [server] [nodemon] app crashed - waiting for file changes before starting...
 ```
 
+### Client
+
+Depending on your Node version and which mode the app is running in, from the client's perspective, you'll see one of the following:
+
+- Node < 15: the request just hangs forever, you'll see e.g. _(pending)_ in the browser's Network tab
+- Node >= 15:
+    - Production mode (`npm run serve`): the request fails entirely, you'll see e.g. _(failed)_ in the Network tab
+    - Development mode (`npm run dev`): the request returns 504 Gateway Timeout from the dev proxy (see [[Architecture#development-mode]])
+
+## Likely reason
 This can happen when you have an `async` Express handler function, like the following:
 
 ```javascript
@@ -32,12 +44,7 @@ router.get("/endpoint", (req, res, next) => {
 });
 ```
 
-If calling `something()` returns a promise that _rejects_, rather than resolving to the `result`, this error isn't handled anywhere. Depending on your Node version and which mode the app is running in, from the client's perspective, you'll see one of the following:
-
-- Node < 15: the request just hangs forever, you'll see e.g. _(pending)_ in the browser's Network tab
-- Node >= 15:
-    - Production mode (`npm run serve`): the request fails entirely, you'll see e.g. _(failed)_ in the Network tab
-    - Development mode (`npm run dev`): the request returns 504 Gateway Timeout from the dev proxy (see [[Architecture#development-mode]])
+If calling `something()` returns a promise that _rejects_, rather than resolving to the `result`, this error isn't handled anywhere. 
 
 ## Solutions
 
@@ -60,7 +67,7 @@ There are various ways ways to solve this, either:
       }
     });
     ```
-- Create an `asyncHandler` wrapper as follows:
+- **Recommended** Create an `asyncHandler` wrapper as follows:
 
     ```javascript
     const asyncHandler = (handler) => (req, res, next) => handler(req, res, next).catch((err) => next(err));
@@ -74,7 +81,9 @@ There are various ways ways to solve this, either:
     }));
     ```
 
-In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[Structure#codeyourfuture-version]], which will log the error to the server console and response 500 Internal Server Error to the client.
+In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[Structure]], which will log the error to the server console and response 500 Internal Server Error to the client.
+
+Per [the Express docs](https://expressjs.com/en/guide/error-handling.html), Express 5 will deal with rejected promises from `async` route handlers for you, at which point you'll be able to unwrap your handlers and delete the `asyncHandler` function.
 
 ### Specific responses
 
