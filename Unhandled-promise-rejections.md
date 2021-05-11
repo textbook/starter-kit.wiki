@@ -83,7 +83,7 @@ There are various ways ways to solve this, either:
 
     Per [the Express docs](https://expressjs.com/en/guide/error-handling.html), Express 5 will deal with rejected promises from `async` route handlers for you, at which point you'll be able to unwrap your handlers and delete the `asyncHandler` function.
 
-In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[Structure]], which will log the error to the server console and response 500 Internal Server Error to the client.
+In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[Structure]], which will log the error to the server console and respond 500 Internal Server Error to the client.
 
 ### Specific responses
 
@@ -99,7 +99,7 @@ router.get("/endpoint", asyncHandler(async (req, res, next) => {
   }
 }));
 ```
-In these cases you can choose whether or not to apply the `asyncHandler` wrapper; I would generally recommend using it on every `async` handler, so that you can be specific about which errors you want to catch and let the others fall through to the general middleware:
+In these cases you can choose whether or not to apply the `asyncHandler` wrapper; it's generally recommended to use it on every `async` handler, so that you can be specific about _which errors_ you want to catch and let the others fall through to the general middleware:
 
 ```javascript
 router.get("/endpoint", asyncHandler(async (req, res, next) => {
@@ -107,7 +107,7 @@ router.get("/endpoint", asyncHandler(async (req, res, next) => {
   try {
     result = await something();  // if this fails we send a 404
   } catch (err) {
-    res.sendStatus(404);  // not found
+    return res.sendStatus(404);  // not found
   }
   const processedResult = await process(result);  // if this fails we log it and send 500
   res.json({ result: processedResult });
