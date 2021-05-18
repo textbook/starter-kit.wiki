@@ -69,5 +69,4 @@ The full version of the starter kit adds the following scripts (mostly related t
 - `e2e:local`: opens Cypress on the desktop, instead of running it in the background. **Note** *doesn't* start the app.
 - `ship`: runs lint, then test, then e2e; ideal before a git push.
 - `test`: runs the Jest unit and integration tests.
-- `test:mutate`: runs mutation testing using Stryker. **Note** this is experimental, it won't fail the CI build.
 - `test:watch`: runs the unit and integration tests in watch mode.
