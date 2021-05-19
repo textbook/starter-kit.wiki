@@ -63,7 +63,7 @@ There are various ways ways to solve this, either:
         const result = await something();
         res.json({ result });
       } catch (err) {
-        next(err)
+        next(err);
       }
     });
     ```
