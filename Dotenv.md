@@ -1,6 +1,6 @@
-If you're coming from Create React App and have got used to the [custom environment variables][1] feature, you can do this yourself with [`dotenv`][3] and Webpack's [`DefinePlugin`][4]. **Note** that per [my blog post][5], however, I would generally recommend run time rather than build time configuration wherever possible.
+[`dotenv`][3] is a common way to manage environment variables in your local environment. As the starter kit doesn't need many (it only cares about `PORT` out of the box, and the Postgres and Mongo variants use `DATABASE_URL` and `MONGODB_URI` respectively), it's not installed, but it's easy to get set up if you do need it.
 
-First, install `dotenv`.
+First, install `dotenv`:
 
 ```bash
 npm install dotenv  # --save-dev if you're only using it in the client
@@ -14,7 +14,21 @@ DB_USER=root
 DB_PASS=s1mpl3
 ```
 
-To load these variables into your client code, make the following changes to `./client/webpack/common.config.js`:
+## Server environment variables
+
+Per [the docs][6] `dotenv` can do surprising things when used with `import`/`export` syntax, due to the timing of modules being loaded. The simplest way to make this work for the backend is to add the following at the very top of `./server/server.js`:
+
+```javascript
+import "dotenv/config";
+```
+
+This makes sure the root `.env` file gets loaded before any of the other backend modules.
+
+## Client environment variables
+
+If you're coming from Create React App and have got used to the [custom environment variables][1] feature, you can do this yourself with Webpack's [`DefinePlugin`][4]. **Note** that per [my blog post][5], however, I would generally recommend run time rather than build time configuration wherever possible.
+
+To load the environment variables into your client code, make the following changes to `./client/webpack/common.config.js`:
 
 ```javascript
 const HtmlWebpackPlugin = require("html-webpack-plugin");
@@ -68,3 +82,4 @@ Note that the `.env` file is only for local development. You'll also need to set
   [3]: https://www.npmjs.com/package/dotenv
   [4]: https://webpack.js.org/plugins/define-plugin/
   [5]: https://blog.jonrshar.pe/2020/Sep/19/spa-config.html
+  [6]: https://github.com/motdotla/dotenv#how-do-i-use-dotenv-with-import
