@@ -22,6 +22,12 @@ app.use(helmet({
 
 Note that the end-to-end tests did not detect this regression because Cypress strips the Content-Security-Policy headers.
 
+You may find you have to add other directives, depending on what requests you want to make from the client side. For example, if you want to allow `data:` image sources you can add:
+
+```javascript
+imgSrc: ["'self'", "data:"],
+```
+
   [1]: https://www.npmjs.com/package/helmet
   [2]: https://github.com/helmetjs/helmet/blob/master/CHANGELOG.md#400---2020-08-02
   [3]: https://github.com/textbook/starter-kit/commit/acece0c0c9ab181f3dceaeaf5babdda85f4a2a6c
