@@ -16,7 +16,7 @@ DB_PASS=s1mpl3
 
 ## Server environment variables
 
-Per [the docs][6] `dotenv` can do surprising things when used with `import`/`export` syntax, due to the timing of modules being loaded. The simplest way to make this work for the backend is to add the following at the very top of `./server/server.js`:
+Per [the docs][6] `dotenv` can do surprising things when used with `import`/`export` syntax, due to the timing of modules being loaded. The simplest way to make this work for the backend is to add the following at the very top of `./server/app.js`:
 
 ```javascript
 import "dotenv/config";
