@@ -19,7 +19,8 @@ For more detail, see below.
 
     Other files in that directory are:
  
-    - `app.js` - creates and configures an Express application object with appropriate middleware, including mounting the router described above and serving the client files for production mode 
+    - `app.js` - creates and configures an Express application object with appropriate middleware, including mounting the router described above and serving the client files for production mode
+    - `db.js` - in the Postgres or MongoDB versions, this exposes functions that allow the server to connect to and disconnect from the database. The Postgres version also exposes an object with a query method you can import and use where you want to access the database (the MongoDB version handles the connection globally using Mongoose). The connection string is supplied as the `DATABASE_URL` (Postgres) or `MONGODB_URI` (MongoDB) environment variables, or falls back to trying to connect to the default ports on localhost (see [[Dev Setup#Databases]], or if you want to use an environment variable in your local environment, see [[Dotenv]]).
     - `middleware.js` - provides various [Express middleware](https://expressjs.com/en/guide/using-middleware.html) factories for use in `app.js`:
         - `configuredHelmet` - provides a configured version of the helmet middleware to set the right [[Content Security Policy]]
         - `httpsOnly` - redirects the user to `https://your.site/path` if they try to access `http://your.site/path`, to make sure they have a secure connection (only used if `NODE_ENV` is `production`, so you can use HTTP for local development) 
