@@ -14,6 +14,7 @@ If you're here because you've got an error, maybe it's one of the following:
 
 | Error | Reason | Solution |
 |---|---|---|
+| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node, 12 and 14, with NPM 6 | Use Node 12 or 14 with NPM 6, or see [[Node 16 and NPM 7]] |
 | `sh: <package>: command not found` or `<package> is not recognized as an internal or external command, operable program or batch file` (usually `<package>` will be `concurrently` or `rimraf`) | The required dependencies are not installed. | See [[Dev setup#Installation]] |
 | `EADDRINUSE` | You have something else listening to ports (3000, maybe also 3100) the starter kit wants to use. | See [[Dev setup#Ports]] |
 | `Error: Cannot find module 'path/to/dist/server.js'` | You're trying to run the `start` script and start the production server without having built the app. | Don't run `npm [run] start` locally, see the [[Scripts]]. |
