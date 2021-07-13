@@ -7,7 +7,7 @@ The following global tools are recommended to simplify development:
 
 ## Installation
 
- 1. Go to https://github.com/textbook/starter-kit/generate (or click _"Use this template"_) to create your own version of this repository
+ 1. Click [_"Use this template"_](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/creating-a-repository-from-a-template#creating-a-repository-from-a-template) on the appropriate repository to create your own version
 
  1. [Clone](https://help.github.com/en/articles/cloning-a-repository-from-github) the new repository to your local machine.
 
