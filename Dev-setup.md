@@ -1,4 +1,38 @@
-## Tools
+## Requirements
+
+You need Node and NPM installed to use this starter kit. It's currently tested with the three LTS versions of Node:
+
+- Erbium (v12, with Node v6)
+- Fermium (v14, with Node v6)
+- Gallium (v16, with Node v8)
+
+You can check your current versions of these tools with `node --version` and `npm --version`.
+
+### OS
+
+The automated testing all takes place in Ubuntu 20.04, but other Linux versions should be fine and macOS (note M1 Macs require Node 16) and Windows should both work too.
+
+### Lockfile versions
+
+Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced a new ("v2") format for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
+
+1. All use Node 12 or 14 with NPM 6;
+2. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`); or
+3. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
+
+To help in maintaining consistency, you can narrow the requirements in the `package.json` `engines` field to e.g.:
+
+```json
+  "engines": {
+    "node": "^16.13.0",
+    "npm": "^8.1.0"
+  }
+```
+_(This would require everyone to use the Active LTS version of Node, you can use e.g. https://semver.npmjs.com/ to test out different requirements and the versions they match.)_
+
+You should also edit any other files you're using that refer to the supported Node/NPM versions (e.g. `README.md`, `.github/ISSUE_TEMPLATE/bug-report.md`, `.github/workflows/push.yml`, ...).
+
+### Optional
 
 The following global tools are recommended to simplify development:
 
