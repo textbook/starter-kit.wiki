@@ -14,8 +14,8 @@ If you're here because you've got an error, maybe it's one of the following:
 
 | Error | Reason | Solution |
 |---|---|---|
-| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node, 12 and 14, with NPM 6 | Use Node 12 or 14 with NPM 6, or see [[Node 16 and NPM 7]] |
-| `npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!` | You're using a v2 `package-lock.json` with NPM 6 | Either upgrade NPM to v7 or v8 (`npm install --global npm@<version>`) or delete the lockfile and run `npm install` to recreate a v1 version |
+| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node, 12 (NPM 6), 14 (NPM 6) and 16 (NPM 8) | See [[Dev setup#Requirements]] |
+| `npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!` | You're using a v2 `package-lock.json` with NPM 6 | Use consistent versions of NPM, see [[Dev setup#Lockfile versions]] |
 | `sh: <package>: command not found` or `<package> is not recognized as an internal or external command, operable program or batch file` (usually `<package>` will be `concurrently` or `rimraf`) | The required dependencies are not installed. | See [[Dev setup#Installation]] |
 | `EADDRINUSE` | You have something else listening to ports (3000, maybe also 3100) the starter kit wants to use. | See [[Dev setup#Ports]] |
 | `Error: Cannot find module 'path/to/dist/server.js'` | You're trying to run the `start` script and start the production server without having built the app. | Don't run `npm [run] start` locally, see the [[Scripts]]. |
