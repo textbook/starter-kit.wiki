@@ -7,21 +7,6 @@ This starter kit is designed to create a monolithic web application. Why? Having
 
 There are other ways to build apps with different trade-offs, e.g. microservice architectures have grown in popularity, but this is often a sensible starting point.
 
-## Mermaid?
-
-```mermaid
-sequenceDiagram
-    participant dotcom
-    participant iframe
-    participant viewscreen
-    dotcom->>iframe: loads html w/ iframe url
-    iframe->>viewscreen: request template
-    viewscreen->>iframe: html & javascript
-    iframe->>dotcom: iframe ready
-    dotcom->>iframe: set mermaid data on iframe
-    iframe->>iframe: render mermaid
-```
-
 ## Development Mode
 
 In development mode, Nodemon and the Webpack dev server are used to run the client and server separately, with requests to `/api` endpoints proxied to the backend.
