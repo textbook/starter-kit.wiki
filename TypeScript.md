@@ -1,4 +1,4 @@
-[`starter-kit-ts`][1] isn't actively maintained, but shows how the starter kit can run with full-stack TypeScript. The steps, as of [last time I needed to do this][2], are:
+[`starter-kit-ts`][1] isn't actively maintained, but shows how the starter kit can run with full-stack TypeScript. The steps, as of last time I needed to do this, are:
 
 - Remove Babel and the Webpack loader:
 
@@ -430,4 +430,3 @@
 - Fix any remaining type errors/lint warnings
 
   [1]: https://github.com/textbook/starter-kit-ts
-  [2]: https://github.com/textbook/quizzical/commit/5e85366e6dff2ee11b38b42fdcc176c04b71784a
