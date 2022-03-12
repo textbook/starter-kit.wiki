@@ -2,9 +2,9 @@
 
 You need Node and NPM installed to use this starter kit. It's currently tested with the three LTS versions of Node:
 
-- Erbium (v12, with Node v6)
-- Fermium (v14, with Node v6)
-- Gallium (v16, with Node v8)
+- Erbium (v12, with NPM v6)
+- Fermium (v14, with NPM v6)
+- Gallium (v16, with NPM v8)
 
 You can check your current versions of these tools with `node --version` and `npm --version`.
 
