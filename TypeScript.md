@@ -11,7 +11,7 @@
 - Install TypeScript with the relevant types and helpers:
 
     ```
-    $ npm install --save-dev typescript ts-{jest,loader,node} @types/{jest,morgan,node,react,react-dom,supertest,webpack-dev-server} @typescript-eslint/{eslint-plugin,parser}
+    $ npm install --save-dev typescript ts-{jest,loader,node} @types/{jest,morgan,node,react,react-dom,supertest} @typescript-eslint/{eslint-plugin,parser}
     ```
 
 - Update the scripts in `package.json`:
