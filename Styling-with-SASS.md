@@ -49,8 +49,8 @@ Now you can also `import "path/to/style.scss";` and see the styles applied to yo
 
 If you're using tests, you'll also have to update `jest.config.js`, adding `s?` to ensure `.scss` files can still be imported:
 
-```
-moduleNameMapper: {
-	"\\.(png|svg|jpe?g|gif|s?css)$": "<rootDir>/__mocks__/fileMock.js",
-},
+```javascript
+      moduleNameMapper: {
+        "\\.(png|svg|jpe?g|gif|s?css)$": "<rootDir>/__mocks__/fileMock.js",
+      },
 ```
