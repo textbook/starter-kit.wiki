@@ -67,6 +67,8 @@ const varsToDefine = Object
 
 Now any env var prefixed with `REACT_APP_` in your `dotenv` file (e.g. `REACT_APP_CLIENT_KEY=123`) will be available in your client code *without* that prefix (e.g. `process.env.CLIENT_KEY`). You can tweak this recipe as needed.
 
+> ⚠️ **Note** if you do the automatic loading you **must** use a prefix to distinguish the env vars that should be part of the client build from everything else available in the build environment. Otherwise you can end up leaking credentials (embarrassing example of this [from ABC](https://wale.id.au/posts/iviewed-your-api-keys/)).
+
 ## In production
 
 Note that the `.env` file is only for local development. You'll also need to set those environment variables wherever you're building the app for production, e.g. in the standard setup:
