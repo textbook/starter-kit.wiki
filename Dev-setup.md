@@ -118,6 +118,6 @@ If you see existing `npm` commands running, you may have terminals running in th
 
  - `npm run dev`:
      - **Frontend** (default: 3000): you need to change the line `port: 3000,` in `client/webpack/dev.config.js`
-     - **Backend** (default: 3100): you need to change this in *two* places, the line `"/api": "http://localhost:3100",` in `client/webpack/dev.config.js` and the line `"dev:serve": "wait-on -l file:dist/server.js && cross-env PORT=3100 nodemon dist/server.js --watch dist",` in `package.json`.
+     - **Backend** (default: 3100): you need to change this in *two* places, the line `"/api": "http://localhost:3100",` in `client/webpack/dev.config.js` and the line `"dev:server": "cross-env LOG_LEVEL=debug PORT=3100 nodemon --exitcrash --inspect --delay 500ms --watch server --exec babel-node server/server.js",` in `package.json`.
  - `npm run serve`:
-     - **Backend** (default: 3000): the easiest way to override this is when you actually *run* the server, so you can do e.g. `PORT=3210 npm run serve`. Alternatively you can change the line `const port = parseInt(process.env.PORT || "3000");` in `server/server.js`.
+     - **Backend** (default: 3000): the easiest way to override this is when you actually *run* the server, so you can do e.g. `PORT=3210 npm run serve`. Alternatively you can change the line `port: parseInt(process.env.PORT ?? "3000", 10),` in `server/utils/config.js`.
