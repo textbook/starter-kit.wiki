@@ -44,12 +44,14 @@ module.exports = {
                 // add this plugin with any env vars you want to define
 		new DefinePlugin({
 			// "process.env.<NAME_IN_APP>": JSON.stringify(process.env.<DOTENV_FILE_NAME>),
-                        "process.env.DB_NAME": JSON.stringify(process.env.DB_NAME),
+                        "process.env.APP_VERSION": JSON.stringify(process.env.APP_VERSION),
                         ...,
 		}),
 	],
 };
 ```
+
+> **Note** that this is simple text substitution, _only_ the literal text `process.env.APP_VERSION` gets replaced with the value. If you had e.g. `const envVars = process.env` then `envVars.APP_VERSION`, that wouldn't work.
 
 You can still use the `REACT_APP_` (or another prefix) convention if you want to, and if you want a more automated loading of some set of environment variables you could borrow from [CRA's implementation][2], e.g.:
 
