@@ -1,8 +1,7 @@
 ## Requirements
 
-You need Node and NPM installed to use this starter kit. It's currently tested with the three LTS versions of Node:
+You need Node and NPM installed to use this starter kit. It's currently tested with the two LTS versions of Node:
 
-- Erbium (v12, with NPM v6)
 - Fermium (v14, with NPM v6)
 - Gallium (v16, with NPM v8)
 
@@ -16,7 +15,7 @@ The automated testing all takes place in Ubuntu 20.04, but other Linux versions 
 
 Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced a new ("v2") format for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
 
-1. All use Node 12 or 14 with NPM 6;
+1. All use Node 14 with NPM 6;
 2. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`); or
 3. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
 
@@ -28,7 +27,7 @@ To help in maintaining consistency, you can narrow the requirements in the `pack
     "npm": "^8.1.0"
   }
 ```
-_(This would require everyone to use the Active LTS version of Node, you can use e.g. https://semver.npmjs.com/ to test out different requirements and the versions they match.)_
+_(This would require everyone to use the same version of Node, you can use e.g. https://semver.npmjs.com/ to test out different requirements and the versions they match.)_
 
 You should also edit any other files you're using that refer to the supported Node/NPM versions (e.g. `README.md`, `.github/ISSUE_TEMPLATE/bug-report.md`, `.github/workflows/push.yml`, ...).
 
@@ -78,25 +77,18 @@ The following global tools are recommended to simplify development:
 
 ## Databases
 
-If you're using either the CYF [MongoDB](https://github.com/CodeYourFuture/cyf-final-project-starter-kit/tree/master) or [Postgres](https://github.com/CodeYourFuture/cyf-final-project-starter-kit/tree/postgres) fork, you'll need to supply a database for the app to use on startup.
-
-### MongoDB
-
-By default the app tries to connect to `mongodb://localhost:27017/cyf`, or this can be overridden with the `MONGODB_URI` environment variable. You can see this (or edit it if needed) in `server/db.js`. To run MongoDB locally:
-
-- **Official installer**: follow the instructions at https://www.mongodb.com/try/download/community
-- **Homebrew** (macOS only): `brew install mongodb-community` then `brew services start mongodb-community`
-- **Docker**: `docker run -d --name cyf-mongodb -p 27017:27017 mongo` (if you haven't installed Docker, see https://docs.docker.com/get-docker/)
-    - You can start and stop this container as needed using `docker stop cyf-mongodb`/`docker start cyf-mongodb`.
-
-If you're using [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) (see e.g. [the CYF MongoDB module](https://syllabus.codeyourfuture.io/mongodb/index/)), rather than running MongoDB locally, you can set the `MONGODB_URI` env var, which will look something like:
-```
-mongodb+srv://<username>:<password>@<account>.<cluster>.mongodb.net/<database>?retryWrites=true
-```
+If you're using either the CYF [Postgres](https://github.com/CodeYourFuture/cyf-final-project-starter-kit) fork, you'll need to supply a database for the app to use on startup.
 
 ### Postgres
 
-By default the app tries to connect to `postgres://localhost:5432/cyf`, or this can be overridden with the `DATABASE_URL` environment variable (which e.g. Heroku sets automatically). You can see this (or edit it if needed) in `server/db.js`. To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfuture.io/db/prep), or if you're more confident:
+By default the app tries to connect to `postgres://localhost:5432/cyf`, or this can be overridden with either:
+
+- the single `DATABASE_URL` environment variable (which e.g. Heroku sets automatically); or
+- any or all of the separate `DB_HOST`, `DB_NAME`, `DB_PASS` (or `DB_PASSWORD`), `DB_PORT` and `DB_USER` (or `DB_USERNAME`) environment variables.
+
+These variables can be set in the `.env` file in the repository root, see [[Dotenv]]. You can see configuration and connection data (or edit it if needed) in `server/db.js` and `server/utils/config.js`.
+
+To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfuture.io/db/prep), or if you're more confident:
 
 - **Official installer**: follow the instructions at https://www.postgresql.org/download/
 - **Homebrew** (macOS only): `brew install postgresql` then `brew services start postgresql`
