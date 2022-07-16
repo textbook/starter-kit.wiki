@@ -1,12 +1,4 @@
-[`dotenv`][3] is a common way to manage environment variables in your local environment. As the starter kit doesn't need many (it only cares about `PORT` out of the box, and the Postgres and Mongo variants use `DATABASE_URL` and `MONGODB_URI` respectively), it's not installed, but it's easy to get set up if you do need it.
-
-First, install `dotenv`:
-
-```bash
-npm install dotenv  # --save-dev if you're only using it in the client
-```
-
-Next, make sure you add `.env` to the root `.gitignore` so you don't accidentally commit the contents, then create a file named `.env` in the root directory. This file will contain the extra environment variables that you want `dotenv` to load, for example:
+[`dotenv`][3] is a common way to manage environment variables in your local environment. It is preinstalled in the starter kit, and loaded for the server files in `server/utils/config.js`. To use it, create a file named `.env` in the root directory. This file will contain the extra environment variables that you want `dotenv` to load, for example:
 
 ```
 DB_HOST=localhost
@@ -14,15 +6,7 @@ DB_USER=root
 DB_PASS=s1mpl3
 ```
 
-## Server environment variables
-
-Per [the docs][6] `dotenv` can do surprising things when used with `import`/`export` syntax, due to the timing of modules being loaded. The simplest way to make this work for the backend is to add the following at the very top of `./server/app.js`:
-
-```javascript
-import "dotenv/config";
-```
-
-This makes sure the root `.env` file gets loaded before any of the other backend modules.
+If needed, you can add properties to the object exported from `server/utils/config.js` for your other code files to use (`process.env.<THING>` should appear _only_ in that file, to make it clear what configuration is coming from the environment).
 
 ## Client environment variables
 
