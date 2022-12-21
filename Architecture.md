@@ -19,7 +19,27 @@ Using a proxy like this gives us *development-production parity*; we don't to ad
 
 The diagram below shows what happens when a page gets loaded in [[Architecture#Development Mode]]:
 
-[![](https://sequence.davidje13.com/render/Browser%20is%20a%20person/Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2F...%60/note%20right%20of%20Webpack%20dev%20server%3A%20Responds%20to%20every%20client-side%20route%20(%22page%22)%20with%20%60index.html%60/Webpack%20dev%20server%20-%3E%20Webpack%20dev%20server%3A%20Served%20from%20%60.%2Fclient%2Fsrc%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60index.html%60/Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2F%7Bthing%7D.js%60/Webpack%20dev%20server%20-%3E%20Webpack%20dev%20server%3A%20Transpiled%20and%20served%20from%20%60.%2Fclient%2Fsrc%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60%7Bthing%7D.js%60/Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2Fapi%2F...%60/note%20right%20of%20Webpack%20dev%20server%3A%20%60%2Fapi%60%20routes%20are%20CRUD%20endpoints/Webpack%20dev%20server%20-%3E%20%2BExpress%3A%20*Proxy*%20-%20%60GET%20%3A3100%2Fapi%2F.../Database%20is%20a%20database/Express%20-%3E%20%2BDatabase%3A%20Read/Express%20%3C--%20-Database%3A%20Data/Webpack%20dev%20server%20%3C--%20-Express%3A%20%60JSON%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60JSON%60/terminators%20box.svg)](https://sequence.davidje13.com/#edit:Browser%20is%20a%20person//Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2F...%60/note%20right%20of%20Webpack%20dev%20server%3A%20Responds%20to%20every%20client-side%20route%20(%22page%22)%20with%20%60index.html%60/Webpack%20dev%20server%20-%3E%20Webpack%20dev%20server%3A%20Served%20from%20%60.%2Fclient%2Fsrc%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60index.html%60///Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2F%7Bthing%7D.js%60/Webpack%20dev%20server%20-%3E%20Webpack%20dev%20server%3A%20Transpiled%20and%20served%20from%20%60.%2Fclient%2Fsrc%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60%7Bthing%7D.js%60//Browser%20-%3E%20%2BWebpack%20dev%20server%3A%20%60GET%20%3A3000%2Fapi%2F...%60/note%20right%20of%20Webpack%20dev%20server%3A%20%60%2Fapi%60%20routes%20are%20CRUD%20endpoints/Webpack%20dev%20server%20-%3E%20%2BExpress%3A%20*Proxy*%20-%20%60GET%20%3A3100%2Fapi%2F.../Database%20is%20a%20database/Express%20-%3E%20%2BDatabase%3A%20Read/Express%20%3C--%20-Database%3A%20Data/Webpack%20dev%20server%20%3C--%20-Express%3A%20%60JSON%60/Browser%20%3C--%20-Webpack%20dev%20server%3A%20%60JSON%60//terminators%20box)
+```mermaid
+sequenceDiagram
+    actor Browser
+    
+    Browser -> +Webpack dev server: `GET :3000/...`
+    note right of Webpack dev server: Responds to every client-side route ("page") with `index.html`
+    Webpack dev server -> Webpack dev server: Served from `./client/src`
+    Webpack dev server -> -Browser: `index.html`
+    
+    Browser -> +Webpack dev server: `GET :3000/{thing}.js`
+    Webpack dev server -> Webpack dev server: Transpiled and served from `./client/src`
+    Webpack dev server -> -Browser: `{thing}.js`
+    
+    Browser -> +Webpack dev server: `GET :3000/api/...`
+    note right of Webpack dev server: `/api` routes are CRUD endpoints
+    Webpack dev server -> +Express: *Proxy* - `GET :3100/api/...
+    Express -> +Database: Read
+    Database -> -Express: Data
+    Express -> -Webpack dev server: `JSON`
+    Webpack dev server -> -Browser: `JSON`
+```
 
 ## Production Mode
 
@@ -38,7 +58,30 @@ This usage of `build` and `start` is to match the buildpack process used by e.g.
 
 The diagram below shows what happens when a page gets loaded in [[Architecture#Production Mode]]: 
 
-[![](https://sequence.davidje13.com/render/Browser%20is%20a%20person/Browser%20-%3E%20%2BServer%3A%20%60GET%20%2F...%60/Server%20-%3E%20Server%3A%20Loaded%20from%20%60.%2Fdist%2Fstatic%2F%60/note%20right%20of%20Server%3A%20Responds%20to%20every%20client-side%20route%20(%22page%22)%20with%20%60index.html%60/Browser%20%3C--%20-Server%3A%20%60index.html%60/Database%20is%20a%20database/Browser%20-%3E%20%2BCDN%3A%20%60GET%20%2F%7Bthing%7D.js%60/note%20right%20of%20CDN%3A%20E.g.%20React%20is%20loaded%20from%20%60unpkg.com%60/Browser%20%3C--%20-CDN%3A%20%60%7Bthing%7D.js%60/Browser%20-%3E%20%2BServer%3A%20%60GET%20%2F%7Bthing%7D.js%60/Server%20-%3E%20Server%3A%20Loaded%20from%20%60.%2Fdist%2Fstatic%2F%60/note%20right%20of%20Server%3A%20Bundled%20client%20code/Browser%20%3C--%20-Server%3A%20%60%7Bthing%7D.js%60/Browser%20-%3E%20%2BServer%3A%20%60GET%20%2Fapi%2F...%60/Server%20-%3E%20%2BDatabase%3A%20Read/Server%20%3C--%20-Database%3A%20Data/note%20right%20of%20Server%3A%20%60%2Fapi%60%20routes%20are%20CRUD%20endpoints/Browser%20%3C--%20-Server%3A%20%60JSON%60/terminators%20box.svg)](https://sequence.davidje13.com/#edit:Browser%20is%20a%20person//Browser%20-%3E%20%2BServer%3A%20%60GET%20%2F...%60/Server%20-%3E%20Server%3A%20Loaded%20from%20%60.%2Fdist%2Fstatic%2F%60/note%20right%20of%20Server%3A%20Responds%20to%20every%20client-side%20route%20(%22page%22)%20with%20%60index.html%60/Browser%20%3C--%20-Server%3A%20%60index.html%60//Database%20is%20a%20database//Browser%20-%3E%20%2BCDN%3A%20%60GET%20%2F%7Bthing%7D.js%60/note%20right%20of%20CDN%3A%20E.g.%20React%20is%20loaded%20from%20%60unpkg.com%60/Browser%20%3C--%20-CDN%3A%20%60%7Bthing%7D.js%60//Browser%20-%3E%20%2BServer%3A%20%60GET%20%2F%7Bthing%7D.js%60/Server%20-%3E%20Server%3A%20Loaded%20from%20%60.%2Fdist%2Fstatic%2F%60/note%20right%20of%20Server%3A%20Bundled%20client%20code/Browser%20%3C--%20-Server%3A%20%60%7Bthing%7D.js%60//Browser%20-%3E%20%2BServer%3A%20%60GET%20%2Fapi%2F...%60/Server%20-%3E%20%2BDatabase%3A%20Read/Server%20%3C--%20-Database%3A%20Data/note%20right%20of%20Server%3A%20%60%2Fapi%60%20routes%20are%20CRUD%20endpoints/Browser%20%3C--%20-Server%3A%20%60JSON%60//terminators%20box)
+```mermaid
+sequenceDiagram
+    actor Browser
+    
+    Browser -> +Server: `GET /...`
+    Server -> Server: Loaded from `./dist/static/`
+    note right of Server: Responds to every client-side route ("page") with `index.html`
+    Server -> -Browser: `index.html`
+    
+    Browser -> +CDN: `GET /{thing}.js`
+    note right of CDN: E.g. React is loaded from `unpkg.com`
+    CDN -> -Browser: `{thing}.js`
+    
+    Browser -> +Server: `GET /{thing}.js`
+    Server -> Server: Loaded from `./dist/static/`
+    note right of Server: Bundled client code
+    Server -> -Browser: `{thing}.js`
+    
+    Browser -> +Server: `GET /api/...`
+    Server -> +Database: Read
+    Database -> -Server: Data
+    note right of Server: `/api` routes are CRUD endpoints
+    Server -> -Browser: `JSON`
+```
 
 [CORS]: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
 [Heroku]: https://devcenter.heroku.com/articles/nodejs-support
