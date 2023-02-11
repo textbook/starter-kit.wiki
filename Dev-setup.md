@@ -1,9 +1,6 @@
 ## Requirements
 
-You need Node and NPM installed to use this starter kit. It's currently tested with the two LTS versions of Node:
-
-- Fermium (v14, with NPM v6)
-- Gallium (v16, with NPM v8)
+You need Node and NPM installed to use this starter kit. It's the active and maintenance LTS versions of Node: https://github.com/nodejs/release#release-schedule
 
 You can check your current versions of these tools with `node --version` and `npm --version`.
 
@@ -13,7 +10,7 @@ The automated testing all takes place in Ubuntu 20.04, but other Linux versions 
 
 ### Lockfile versions
 
-Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced a new ("v2") format for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
+Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
 
 1. All use Node 14 with NPM 6;
 2. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`); or
