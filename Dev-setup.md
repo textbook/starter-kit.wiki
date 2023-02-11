@@ -1,6 +1,6 @@
 ## Requirements
 
-You need Node and NPM installed to use this starter kit. It's the active and maintenance LTS versions of Node: https://github.com/nodejs/release#release-schedule
+You need Node and NPM installed to use this starter kit. It's tested with the [active and maintenance LTS versions](https://github.com/nodejs/release#release-schedule) of Node.
 
 You can check your current versions of these tools with `node --version` and `npm --version`.
 
