@@ -9,7 +9,7 @@ There are other ways to build apps with different trade-offs, e.g. microservice 
 
 ## Development Mode
 
-In development mode, Nodemon and the Webpack dev server are used to run the client and server separately, with requests to `/api` endpoints proxied to the backend.
+In development mode, started using `npm run dev`, Nodemon and the Webpack dev server are used to run the client and server separately, with requests to `/api` endpoints proxied to the backend.
 
 ![Starter Kit Development Mode](https://i.stack.imgur.com/DgCmR.png)
 
@@ -43,7 +43,7 @@ sequenceDiagram
 
 ## Production Mode
 
-In production mode, all of the code is transpiled (using Babel) and the client code is bundled (using Webpack). Express serves both the API endpoints _and_ the bundled client code.
+In production mode, started using `npm run serve`, all of the code is transpiled (using Babel) and the client code is bundled (using Webpack). Express serves both the API endpoints _and_ the bundled client code.
 
 ![Starter Kit Production Mode](https://i.stack.imgur.com/TwFg8.png)
 
