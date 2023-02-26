@@ -16,7 +16,7 @@ Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-n
 
 1. All use Node 14 with NPM 6;
 1. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`);
-1. Pin the `lockfile-version` in the `.npmrc` file; or
+1. Pin the `lockfile-version` in the `.npmrc` file (note this is only honoured by NPM v8.1 and above); or
 1. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
 
 To help in maintaining consistency, you can narrow the requirements in the `package.json` `engines` field to e.g.:
