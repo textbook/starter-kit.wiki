@@ -15,7 +15,8 @@ The automated testing all takes place in Ubuntu 20.04, but other Linux versions 
 Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
 
 1. All use Node 14 with NPM 6;
-1. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`); or
+1. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`);
+1. Pin the `lockfile-version` in the `.npmrc` file; or
 1. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
 
 To help in maintaining consistency, you can narrow the requirements in the `package.json` `engines` field to e.g.:
