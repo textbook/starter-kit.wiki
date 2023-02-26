@@ -10,7 +10,7 @@ The automated testing all takes place in Ubuntu 20.04, but other Linux versions 
 
 ### Lockfile versions
 
-> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/b087e43a3049a40592fba95db2d08bed4597f452) pinned to v2 in the `.npmrc`, for compatibility with NPM from v6 to v9.
+> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/b087e43a3049a40592fba95db2d08bed4597f452) pinned to v2 in the `.npmrc`, for compatibility with NPM from v6 to v9. This means a much larger lockfile than either v1 or v3, as it has to support both.
 
 Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
 
