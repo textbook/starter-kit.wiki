@@ -59,7 +59,7 @@ Now any env var prefixed with `REACT_APP_` in your `dotenv` file (e.g. `REACT_AP
 
 Note that the `.env` file is only for local development. You'll also need to set those environment variables wherever you're building the app for production, e.g. in the standard setup:
 
-  - Travis: https://docs.travis-ci.com/user/environment-variables/ (the build in Travis gets deployed to Cloud Foundry)
+  - Render: https://render.com/docs/configure-environment-variables
 
   - Heroku: https://devcenter.heroku.com/articles/config-vars (Heroku rebuilds the app from the commit content)
 
