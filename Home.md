@@ -14,7 +14,7 @@ If you're here because you've got an error, maybe it's one of the following:
 
 | Error | Reason | Solution |
 |---|---|---|
-| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node: 14 (NPM 6), 16 (NPM 8) and 18 (NPM 8/9) | See [[Dev setup#Requirements]] |
+| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node: 16 (NPM 8), 18 (NPM 8/9) and 20 (NPM 9) | See [[Dev setup#Requirements]] |
 | `npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!` | You're using a v2 `package-lock.json` with NPM 6 | Use consistent versions of NPM, see [[Dev setup#Lockfile versions]] |
 | `npm ERR! Cannot read property '@babel/runtime' of undefined` | You're using a v3 `package-lock.json` with NPM 6 | Use consistent versions of NPM, see [[Dev setup#Lockfile versions]] |
 | `sh: <package>: command not found` or `<package> is not recognized as an internal or external command, operable program or batch file` (usually `<package>` will be `concurrently` or `rimraf`) | The required dependencies are not installed. | See [[Dev setup#Installation]] |
@@ -31,6 +31,8 @@ If you're here because you've got an error, maybe it's one of the following:
 | `MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017` | You don't have MongoDB running. | See [[Dev setup#MongoDB]]. |
 | `Error: connect ECONNREFUSED 127.0.0.1:5432` | You don't have Postgres running. | See [[Dev setup#Postgres]]. |
 | `error: password authentication failed for user <user>` | If you're using e.g. Docker to run Postgres, you may need to provide a username and password. | See [[Dev setup#Postgres]]. |
+| `Module not found: Error: Can't resolve './path/to/File' in 'path/to/starter-kit/client/src'` | You're trying to import a non-`.js` file without an explicit extension. | See [[JSX file extension]] |
+| `Module parse failed: Unexpected token` | You're trying to import a file containing unsupported syntax. | See [[JSX file extension]] |
 | **None of the above** | | Open an [issue][2]. |
 
   [1]: https://github.com/CodeYourFuture/cyf-final-project-starter-kit
