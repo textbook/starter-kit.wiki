@@ -1,4 +1,4 @@
-The Webpack configuration for the client application uses Babel to transpile the syntax, including [JSX], in any `.js` file. You may prefer to explicitly use the `.jsx` extension for files containing JSX syntax, but if you do so (for example changing the extension of `client/src/pages/About.js` to `.jsx`) without updating the configuration, you will see errors when you try to run or build the client:
+The Webpack configuration for the client application uses Babel to transpile the syntax, including [JSX], in any `.js` file. You may prefer to explicitly use the `.jsx` extension for files containing JSX syntax, but if you do so (for example changing the extension of `client/src/pages/About.js` to `.jsx`), _without_ updating the configuration, you will see errors when you try to run or build the client:
 
 - The module cannot be found:
 
@@ -20,8 +20,8 @@ The Webpack configuration for the client application uses Babel to transpile the
 
 To get this working, you'll have to:
 
-1. Tell Webpack to [resolve modules] with the `.jsx` file extension when `import`ing (so you don't need to explicitly `import Component from "./path/to/Component.jsx";`); and
-2. Tell Webpack to [load those modules] using Babel (so you can use JSX and the other syntax transpilation).
+1. Tell Webpack to [resolve modules] with the `.jsx` file extension when `import`ing (so you don't need to explicitly `import About from "./pages/About.jsx";`); and
+2. Tell Webpack to [load those modules] using Babel (so the JSX can be parsed).
 
 That looks like:
 
