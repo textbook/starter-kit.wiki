@@ -20,17 +20,23 @@ The Webpack configuration for the client application uses Babel to transpile the
 
 To get this working, you'll have to:
 
-1. Tell Webpack to [resolve modules] with the `.jsx` file extension when `import`ing (so you don't need to explicitly `import About from "./pages/About.jsx";`); and
-2. Tell Webpack to [load those modules] using Babel (so the JSX can be parsed).
+1. Tell Webpack to [resolve modules] with the `.jsx` file extension when `import`ing (so you don't need to explicitly `import About from "./pages/About.jsx";`);
+2. Tell Webpack to [load those modules] using Babel (so the JSX can be parsed); and
+3. Update the [entry point] to not look for `index.js` specifically (as you'll now presumably be calling it `index.jsx`).
 
 That looks like:
 
 ```diff
 diff --git a/client/webpack/common.config.js b/client/webpack/common.config.js
-index f6757dd..d42e2b6 100644
+index f6757dd..3ae54bc 100644
 --- a/client/webpack/common.config.js
 +++ b/client/webpack/common.config.js
-@@ -5,7 +5,7 @@ module.exports = {
+@@ -1,11 +1,11 @@
+ const HtmlWebpackPlugin = require("html-webpack-plugin");
+ 
+ module.exports = {
+-	entry: "./client/src/index.js",
++	entry: "./client/src",
  	module: {
  		rules: [
  			{
@@ -47,9 +53,9 @@ index f6757dd..d42e2b6 100644
 +		extensions: [".jsx", "..."],
 +	},
  };
-
 ```
 
+[entry point]: https://webpack.js.org/concepts/#entry
 [jsx]: https://facebook.github.io/jsx/
 [load those modules]: https://webpack.js.org/concepts/loaders/
 [resolve modules]: https://webpack.js.org/concepts/module-resolution
