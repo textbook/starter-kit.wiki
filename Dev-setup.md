@@ -88,6 +88,8 @@ By default the app tries to connect to `postgres://localhost:5432/cyf`, or this 
 
 These variables can be set in the `.env` file in the repository root, see [[Dotenv]]. You can see configuration and connection data (or edit it if needed) in `server/db.js` and `server/utils/config.js`.
 
+> ⚠️ **Do not** include credentials (usernames, passwords, etc.) in your source code. Store them only in `.env`, which is excluded from git tracking, for local development, and look up how to set real environment variables in your deployment environment (e.g. [Heroku](https://devcenter.heroku.com/articles/config-vars), [Render](https://render.com/docs/configure-environment-variables), ...) for production.
+
 To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfuture.io/db/prep), or if you're more confident:
 
 - **Official installer**: follow the instructions at https://www.postgresql.org/download/
