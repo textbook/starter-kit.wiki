@@ -30,7 +30,7 @@ If you're here because you've got an error, maybe it's one of the following:
 | `error: database "cyf" does not exist` | You're using Postgres on localhost (not via `DATABASE_URL`) but haven't created the appropriate database. | Run `createdb cyf` (if you're using Docker you may need to set some options, see [[Dev setup#Postgres]]). |
 | `MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017` | You don't have MongoDB running. | See [[Dev setup#MongoDB]]. |
 | `Error: connect ECONNREFUSED 127.0.0.1:5432` | You don't have Postgres running. | See [[Dev setup#Postgres]]. |
-| `error: password authentication failed for user <user>` | If you're using e.g. Docker to run Postgres, you may need to provide a username and password. | See [[Dev setup#Postgres]]. |
+| `error: password authentication failed for user <user>` or `error: 	Error: SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a string` | If you're using e.g. Docker to run Postgres, you may need to provide a username and password. | See [[Dev setup#Postgres]]. |
 | `Module not found: Error: Can't resolve './path/to/File' in 'path/to/starter-kit/client/src'` | You're trying to import a non-`.js` file without an explicit extension. | See [[JSX file extension]] |
 | `Module parse failed: Unexpected token` | You're trying to import a file containing unsupported syntax. | See [[JSX file extension]] |
 | **None of the above** | | Open an [issue][2]. |
