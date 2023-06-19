@@ -6,11 +6,11 @@ You can check your current versions of these tools with `node --version` and `np
 
 ### OS
 
-The automated testing all takes place in Ubuntu 20.04, but other Linux versions should be fine and macOS (note M1 Macs require Node 16) and Windows should both work too.
+The automated testing all takes place in Ubuntu 22.04, but other Linux versions should be fine and macOS (note Macs with Apple silicon require Node 16+) and Windows should both work too.
 
 ### Lockfile versions
 
-> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/b087e43a3049a40592fba95db2d08bed4597f452) pinned to v2 in the `.npmrc`, for compatibility with NPM from v6 to v9. This means a much larger lockfile than either v1 or v3, as it has to support both.
+> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/0d5e1dd991b5ae0548137acb7e4935f978d16474) pinned to v3 in the `.npmrc`, for compatibility with NPM from v8 and up.
 
 Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
 
@@ -46,8 +46,8 @@ The following global tools are recommended to simplify development:
 
  1. `cd` into the repository's directory on your local machine. You can run `git status` to check you're in the right place, it should say something like
     ```
-    On branch master
-    Your branch is up to date with 'origin/master'.
+    On branch main
+    Your branch is up to date with 'origin/main'.
     
     nothing to commit, working tree clean
     ```
@@ -77,7 +77,7 @@ The following global tools are recommended to simplify development:
 
 ## Databases
 
-If you're using either the CYF [Postgres](https://github.com/CodeYourFuture/cyf-final-project-starter-kit) fork, you'll need to supply a database for the app to use on startup.
+If you're using the CYF [Postgres](https://github.com/CodeYourFuture/cyf-final-project-starter-kit) fork, you'll need to supply a database for the app to use on startup.
 
 ### Postgres
 
@@ -92,8 +92,8 @@ To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfu
 
 - **Official installer**: follow the instructions at https://www.postgresql.org/download/
 - **Homebrew** (macOS only): `brew install postgresql` then `brew services start postgresql`
-- **Docker**: `docker run -d -e POSTGRES_PASSWORD=<password> -p 5432:5432 postgres` (if you haven't installed Docker, see https://docs.docker.com/get-docker/)
-    - Note that in this case you'll need to explicitly set `-h localhost -U postgres` and enter the password you set above when running e.g. `createdb`, and the connection URL will need to be `postgres://postgres:<password>@localhost:5432/cyf` (you could set this as the `DATABASE_URL` env var).
+- **Docker**: `docker run --detach --env POSTGRES_PASSWORD=<password> --name cyf-postgres --publish 5432:5432 postgres` (if you haven't installed Docker, see https://docs.docker.com/get-docker/)
+    - Note that in this case you'll need to explicitly set `--host localhost --username postgres` and enter the password you set above when running e.g. `createdb`, and the connection URL will need to be `postgres://postgres:<password>@localhost:5432/cyf` (you could set this as the `DATABASE_URL` env var).
     - You can start and stop this container as needed using `docker stop cyf-postgres`/`docker start cyf-postgres`.
 
 Once you have Postgres up and running, `createdb cyf` to create the database the app will use.
