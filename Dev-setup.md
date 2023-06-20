@@ -102,9 +102,9 @@ To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfu
     - Run a `postgres` container directly:
 
         ```
-        docker run --detach --env POSTGRES_DB=cyf --env POSTGRES_PASSWORD=<password> --name cyf-postgres --publish 5432:5432 postgres
+        docker run --detach --env POSTGRES_DB=<db> --env POSTGRES_PASSWORD=<password> --name cyf-postgres --publish 5432:5432 postgres
         ```
-        - The database URL will be `postgres://postgres:<password>@localhost:5432/cyf`
+        - The database URL will be `postgres://postgres:<password>@localhost:5432/<db>`
 
     You can start and stop the container as needed using `docker stop cyf-postgres`/`docker start cyf-postgres`.
 
