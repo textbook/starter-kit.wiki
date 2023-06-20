@@ -93,12 +93,22 @@ These variables can be set in the `.env` file in the repository root, see [[Dote
 To run Postgres locally see [these CYF instructions](https://syllabus.codeyourfuture.io/db/prep), or if you're more confident:
 
 - **Official installer**: follow the instructions at https://www.postgresql.org/download/
-- **Homebrew** (macOS only): `brew install postgresql` then `brew services start postgresql`
-- **Docker**: `docker run --detach --env POSTGRES_PASSWORD=<password> --name cyf-postgres --publish 5432:5432 postgres` (if you haven't installed Docker, see https://docs.docker.com/get-docker/)
-    - Note that in this case you'll need to explicitly set `--host localhost --username postgres` and enter the password you set above when running e.g. `createdb`, and the connection URL will need to be `postgres://postgres:<password>@localhost:5432/cyf` (you could set this as the `DATABASE_URL` env var).
-    - You can start and stop this container as needed using `docker stop cyf-postgres`/`docker start cyf-postgres`.
 
-Once you have Postgres up and running, `createdb cyf` to create the database the app will use.
+- **Homebrew** (macOS only): `brew install postgresql` then `brew services start postgresql`
+
+- **Docker**: assuming you've installed Docker, see https://docs.docker.com/get-docker/, either:
+    - Use Docker Compose to start the database defined in [`docker-compose.yml`](https://github.com/CodeYourFuture/cyf-final-project-starter-kit/blob/main/docker-compose.yml): `docker compose up --detach`
+        - The database URL will be `postgres://postgres:opensesame@localhost:5432/cyf`
+    - Run a `postgres` container directly:
+
+        ```
+        docker run --detach --env POSTGRES_DB=cyf --env POSTGRES_PASSWORD=<password> --name cyf-postgres --publish 5432:5432 postgres
+        ```
+        - The database URL will be `postgres://postgres:<password>@localhost:5432/cyf`
+
+    You can start and stop the container as needed using `docker stop cyf-postgres`/`docker start cyf-postgres`.
+
+Once you have Postgres up and running, unless you used Docker, `createdb cyf` to create the database the app will use.
 
 ## Ports
 
