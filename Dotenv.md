@@ -1,12 +1,11 @@
 [`dotenv`][3] is a common way to manage environment variables in your local environment. It is preinstalled in the starter kit, and loaded for the server files in `server/utils/config.js`. To use it, create a file named `.env` in the root directory. This file will contain the extra environment variables that you want `dotenv` to load, for example:
 
-```
-DB_HOST=localhost
-DB_USER=root
-DB_PASS=s1mpl3
+```env
+DATABASE_URL=postgres://postgres:opensesame@localhost:5432/cyf
+LOG_LEVEL=debug
 ```
 
-If needed, you can add properties to the object exported from `server/utils/config.js` for your other code files to use (`process.env.<THING>` should appear _only_ in that file, to make it clear what configuration is coming from the environment).
+If needed, you can add properties to the object exported from `server/utils/config.js` for your other server files to use (`process.env.<THING>` should appear _only_ in that file, to make it clear what configuration is coming from the environment).
 
 ## Client environment variables
 
