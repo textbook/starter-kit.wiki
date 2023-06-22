@@ -1,6 +1,6 @@
 The client's Webpack configuration will load CSS for you by default, so you can `import "path/to/style.css";` as you can with Create React App and everything should just work. However, it's common to want to use other styling tools, like a CSS preprocessor to reduce the verbosity of your style files.
 
-# SASS
+## SASS
 
 For example, you may want to add in [SASS] support. To do this, you need to install two new dependencies, [Webpack's `sass-loader`][sass-loader] and [Dart Sass]:
 
@@ -50,7 +50,7 @@ index f08d705..3323168 100644
 
 ```
 
-# Tailwind
+## Tailwind
 
 If you'd like to use [Tailwind CSS] in your application you'll need to use it as a PostCSS plugin via Webpack's loader (see [the installation guide]).
 
