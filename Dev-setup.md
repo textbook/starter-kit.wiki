@@ -8,32 +8,9 @@ You can check your current versions of these tools with `node --version` and `np
 
 The automated testing all takes place in Ubuntu 22.04, but other Linux versions should be fine and macOS (note Macs with Apple silicon require Node 16+) and Windows should both work too.
 
-### Lockfile versions
-
-> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/0d5e1dd991b5ae0548137acb7e4935f978d16474) pinned to v3 in the `.npmrc`, for compatibility with NPM from v8 and up.
-
-Note the different major NPM versions. NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile will keep getting changed and cause large pull request diffs. Either:
-
-1. All use Node 14 with NPM 6;
-1. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`);
-1. Pin the `lockfile-version` in the `.npmrc` file (note this is only honoured by NPM v8.1 and above); or
-1. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
-
-To help in maintaining consistency, you can narrow the requirements in the `package.json` `engines` field to e.g.:
-
-```json
-  "engines": {
-    "node": "^16.13.0",
-    "npm": "^8.1.0"
-  }
-```
-_(This would require everyone to use the same version of Node, you can use e.g. https://semver.npmjs.com/ to test out different requirements and the versions they match.)_
-
-You should also edit any other files you're using that refer to the supported Node/NPM versions (e.g. `README.md`, `.github/ISSUE_TEMPLATE/bug-report.md`, `.github/workflows/push.yml`, ...).
-
 ### Optional
 
-The following global tools are recommended to simplify development:
+The following global tools are not required but can help to simplify development:
 
   * [NVM](https://github.com/nvm-sh/nvm) - lets you manage multiple versions of Node on one machine (the version this project currently uses is in [`.nvmrc`](https://github.com/textbook/starter-kit-cyf/blob/master/.nvmrc)).
   * [`direnv`](https://direnv.net/) - lets you manage environment variables (and the active version of Node) based on the [`.envrc`](https://github.com/textbook/starter-kit-cyf/blob/master/.envrc) of the directory you're in.
@@ -71,6 +48,8 @@ The following global tools are recommended to simplify development:
     [![][1]][1]
 
     If you see any errors, or the site doesn't look like the image above, check out [[Home#Common errors]].
+
+ 1. Now that you're up and running, see [[Structure]] to get an idea of the layout of the kit and where to start putting your code.
 
   [1]: https://user-images.githubusercontent.com/785939/117134566-a551bc00-ad9d-11eb-9db3-c1cfbcfed715.png
 
@@ -125,3 +104,26 @@ If you see existing `npm` commands running, you may have terminals running in th
      - **Backend** (default: 3100): you need to change this in *two* places, the line `target: "http://localhost:3100",` in `client/webpack/dev.config.js` and the line `"dev:server": "cross-env LOG_LEVEL=debug PORT=3100 nodemon --exitcrash --inspect --delay 500ms --watch server --exec babel-node server/server.js",` in `package.json`.
  - `npm run serve`:
      - **Backend** (default: 3000): the easiest way to override this is when you actually *run* the server, so you can do e.g. `PORT=3210 npm run serve`. Alternatively you can change the line `port: parseInt(process.env.PORT ?? "3000", 10),` in `server/utils/config.js`.
+
+## Lockfile versions
+
+> The lockfile version is [now](https://github.com/textbook/starter-kit/commit/0d5e1dd991b5ae0548137acb7e4935f978d16474) pinned to v3 in the `.npmrc`, for compatibility with NPM from v8 and up.
+
+NPM [v7](https://github.blog/2021-02-02-npm-7-is-now-generally-available/) introduced new (v2 and 3) [formats](https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json#lockfileversion) for the `package-lock.json`. If you try to collaborate in a team where some people use NPM v6 and others use v7+, the lockfile can keep getting changed and cause large pull request diffs. Either:
+
+1. All use NPM 6;
+1. All use NPM 7+ (either all using Node 16 or upgrading NPM with `npm install --global npm@<version>`);
+1. Pin the `lockfile-version` in the `.npmrc` file (note this is only honoured by NPM v8.1 and above); or
+1. [**Not recommended**] Add the `package-lock.json` to `.gitignore` (this could cause hard-to-debug issues where different machines have slightly different versions of your dependencies).
+
+To help in maintaining consistency, you can narrow the requirements in the `package.json` `engines` field to e.g.:
+
+```json
+  "engines": {
+    "node": "^16.13.0",
+    "npm": "^8.1.0"
+  }
+```
+_(This would require everyone to use the same version of Node, you can use e.g. https://semver.npmjs.com/ to test out different requirements and the versions they match.)_
+
+You should also edit any other files you're using that refer to the supported Node/NPM versions (e.g. `README.md`, `.github/ISSUE_TEMPLATE/bug-report.md`, `.github/workflows/push.yml`, ...).
