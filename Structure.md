@@ -1,7 +1,10 @@
 There are quite a few files and folders in the base structure of this starter kit, which can make it initially confusing. If all you want to do is start creating your app, you can:
 
-- Write your React components in `client/src/`, just as you would in a Create React App application's `src/` directory; and
-- Write your Express routes in `server/api.js` (they're all mounted at `/api` and can be accessed _relatively_, so if you defined `router.get("/endpoint", ...)` the client would `fetch("/api/endpoint")`).
+- Write your React components in `client/src/`, just as you would in a Create React App application's `src/` directory;
+    - Dependencies that are _only_ used on the client side should be installed as `devDependencies` with `--save-dev`/`-D`; and
+- Write your Express routes in `server/api.js` (or is sub-routers that you `.use` here);
+    - Endpoints are all mounted at `/api` and can be accessed _relatively_, so if you defined `router.get("/endpoint", ...)` the client would `fetch("/api/endpoint")`);
+    - Dependencies that are used by the server at runtime must be installed as production `dependencies`. 
 
 For more detail, see below.
 
