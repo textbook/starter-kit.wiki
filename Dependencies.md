@@ -78,6 +78,7 @@ NPM provides some commands you can use to manage the dependency tree (and automa
 	```
 
 - [`npm update`][npm-update] will update _all_ packages in your dependency tree to the latest semver-compatible releases;
+    - `npm update --save` will also update the package file so that the _minimum_ version is the latest semver-compatible one;
     - `npm update <package>@<version>` will update to the specified version (e.g. `npm update react@latest` would install the latest version) whether or not it's compatible with what's in the package file.
 
 > ⚠️ **Do not** run `npm audit fix --force`. That will apply changes that are **not** compatible with the dependencies declared in the package file, which can break things outright or cause hard-to-debug errors. If you need to apply major-version updates, do them one at a time using `npm update <package>@<version>` and test each one.
