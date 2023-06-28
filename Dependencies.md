@@ -50,9 +50,21 @@ $ npm audit --omit=dev
 found 0 vulnerabilities
 ```
 
-NPM provides some commands you can use to manage the dependency tree (and automatically update the `package.json` "package file" and `package-lock.json` "lock file" as appropriate):
+NPM provides some commands you can use to manage the dependency tree (and automatically update the `package.json` "package file" and `package-lock.json` "lock file" if needed):
 
 - [`npm audit fix`][npm-audit] will update any packages in your dependency tree where: 1. there is a known vulnerability in a version you have installed; and 2. there is a fixed version that's [semver]-compatible with what's in your package file;
+
+- [`npm explain <package>`][npm-explain]/[`npm ls <package>`][npm-ls] tell you why the package is in your dependency tree (vulnerabilities won't always be in _direct_ dependencies like `react`, sometimes they're in _transitive_ dependencies):
+
+	```bash
+	$ npm ls word-wrap
+	starter-kit@0.0.1 /Users/jonrsharpe/workspace/starter-kit
+	└─┬ jest-environment-jsdom@29.5.0
+	  └─┬ jsdom@20.0.3
+	    └─┬ escodegen@2.0.0
+	      └─┬ optionator@0.8.3
+	        └── word-wrap@1.2.3
+	```
 
 - [`npm outdated`][npm-outdated] will show you a list of packages you have installed that have newer releases:
 
@@ -73,6 +85,8 @@ NPM provides some commands you can use to manage the dependency tree (and automa
 If it's a package _you've_ added (i.e. one that's not required by the base starter kit), a final option is to look for alternatives if it's not a well-maintained dependency (e.g. infrequent releases, lots of reported bugs that don't get fixed).
 
   [npm-audit]: https://docs.npmjs.com/cli/v9/commands/npm-audit
+  [npm-explain]: https://docs.npmjs.com/cli/v9/commands/npm-explain
+  [npm-ls]: https://docs.npmjs.com/cli/v9/commands/npm-ls
   [npm-outdated]: https://docs.npmjs.com/cli/v9/commands/npm-outdated
   [npm-update]: https://docs.npmjs.com/cli/v9/commands/npm-update
   [semver]: https://semver.npmjs.com/
