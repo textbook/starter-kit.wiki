@@ -58,7 +58,7 @@ NPM provides some commands you can use to manage the dependency tree (and automa
 
 	```bash
 	$ npm ls word-wrap
-	starter-kit@0.0.1 /Users/jonrsharpe/workspace/starter-kit
+	starter-kit@0.0.1 path/to/starter-kit
 	└─┬ jest-environment-jsdom@29.5.0
 	  └─┬ jsdom@20.0.3
 	    └─┬ escodegen@2.0.0
