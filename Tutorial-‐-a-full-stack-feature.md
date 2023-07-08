@@ -64,7 +64,7 @@ $ curl -X POST http://localhost:3000/api/visits
 
 ### Database
 
-We'll need a table to store the visits in, and it's good practice to use _migrations_ to manage the database. Install [`node-pg-migrate`](https://salsita.github.io/node-pg-migrate) (note that this dependency will be required by the Express app at runtime, so is a non-development dependency) and update the scripts to ensure we run the migrations before trying to start the server in production mode:
+We'll need a table to store the visits in, and it's good practice to use _migrations_ to manage the database. Install [`node-pg-migrate`](https://salsita.github.io/node-pg-migrate) (note that this dependency will be required by the Express app at runtime, so is a non-development dependency) and update the scripts to ensure we run the migrations before trying to start the server in production mode\*:
 
 ```bash
 $ npm install node-pg-migrate
@@ -298,6 +298,25 @@ index 5895fbc..67bb091 100644
 ```
 
 You should now see something like _"Visit started: today at 11:26 AM."_ on the homepage. If you click the link to visit the About page, wait a minute or two then click the Back arrow in your browser it should still stay on the original time, whereas if you refresh the page that will start a new visit with a new start time. You should also be able to see these visit in the `visits` table in your local database.
+
+---
+
+\* _If you intend to use the Docker build, you'll need to update the `Dockerfile` to include the new `migrations/` directory too:_
+
+```diff
+diff --git a/Dockerfile b/Dockerfile
+index c34c83a..45dc2f6 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -32,6 +32,7 @@ COPY --from=build /home/node/package*.json ./
+ RUN npm ci --omit dev
+ 
+ COPY --from=build /home/node/dist ./dist
++COPY ./migrations ./migrations
+ 
+ ENV PORT=80
+ EXPOSE 80
+```
 
 [iac]: https://render.com/docs/infrastructure-as-code
 [pg-free]: https://render.com/docs/free#free-postgresql-databases
