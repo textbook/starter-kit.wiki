@@ -37,6 +37,12 @@ The following global tools are not required but can help to simplify development
 
  1. Install the dependencies by running `npm install`; this will create a `node_modules/` directory and fill it with the requirements specified in `package.json` and `package-lock.json`.
 
+ 1. Create a `.env` file in the root of the repository for any environment variables you'll need (see [[Dotenv]]). Start with enabling extra logging to help develop and debug:
+
+    ```bash
+    LOG_LEVEL=debug
+    ```
+
  1. _[If you're using the CYF Postgres version]_ Set up a database and configure the app to connect to it, see [[Dev setup#Databases]]
 
     > **Note**: even if you've deployed to Render or similar, I'd suggest setting up a _separate_ database for local development (otherwise any errors or experiments in your local development can impact your production deployment and the rest of your team).
