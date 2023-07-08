@@ -17,9 +17,7 @@ The following global tools are not required but can help to simplify development
 
 ## Installation
 
- 1. Click [_"Use this template"_](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/creating-a-repository-from-a-template#creating-a-repository-from-a-template) on the appropriate repository to create your own version
-
- 1. [Clone](https://help.github.com/en/articles/cloning-a-repository-from-github) the new repository to your local machine.
+ 1. [Clone](https://help.github.com/en/articles/cloning-a-repository-from-github) your repository to your local machine.
 
  1. `cd` into the repository's directory on your local machine. You can run `git status` to check you're in the right place, it should say something like
     ```
