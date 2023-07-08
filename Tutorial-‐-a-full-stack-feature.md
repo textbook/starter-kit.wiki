@@ -1,4 +1,4 @@
-This walks you through implementing a full-stack feature in the [CYF Postgres version](https://github.com/CodeYourFuture/cyf-final-project-starter-kit) of the starter kit.
+This walks you through implementing a full-stack feature in the [CYF Postgres version](https://github.com/CodeYourFuture/cyf-final-project-starter-kit) of the starter kit. You can see the result on [the `tutorial` branch](https://github.com/CodeYourFuture/cyf-final-project-starter-kit/tree/tutorial).
 
 ## Initial setup
 
