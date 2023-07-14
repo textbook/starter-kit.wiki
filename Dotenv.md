@@ -36,7 +36,7 @@ module.exports = {
 };
 ```
 
-> **Note** that this is simple text substitution, _only_ the literal text `process.env.APP_VERSION` gets replaced with the value. If you had e.g. `const envVars = process.env` then `envVars.APP_VERSION`, that wouldn't work.
+> ⚠️ **Note** that this is simple text substitution, _only_ the literal text `process.env.APP_VERSION` gets replaced with the value. If you had e.g. `const envVars = process.env` then `envVars.APP_VERSION`, that wouldn't work. See e.g. https://stackoverflow.com/a/76440819/3001761.
 
 You can still use the `REACT_APP_` (or another prefix) convention if you want to, and if you want a more automated loading of some set of environment variables you could borrow from [CRA's implementation][2], e.g.:
 
