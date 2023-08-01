@@ -29,9 +29,9 @@ If you're here because you've got an error, maybe it's one of the following:
 | Frontend is stuck on "Loading..." | This happens if the request to the backend `/api` endpoint fails. If you're using the [CYF fork][1], you may not have a database running. | See [[Dev setup#Databases]]. If you have a database running or don't need it, check the server logs for the other common errors listed here. |
 | I'm using `dotenv` but `process.env.<SOMETHING>` is `undefined` in the React app code | Not all Create React App features are implemented here, including the `REACT_APP_` env var autoloading. | See [[Dotenv#Client-environment-variables]]. |
 | `UnhandledPromiseRejection` (Node >= 15) or `UnhandledPromiseRejectionWarning` (Node < 15) | Somewhere, most likely in one of your Express handler functions, there's a rejected promise that isn't being handled correctly. | See [[Unhandled promise rejections]]. |
-| `error: database "cyf" does not exist` | You're using Postgres on localhost (not via `DATABASE_URL`) but haven't created the appropriate database. | Run `createdb cyf` (if you're using Docker you may need to set some options, see [[Dev setup#Postgres]]). |
-| `MongooseServerSelectionError: connect ECONNREFUSED 127.0.0.1:27017` | You don't have MongoDB running. | See [[Dev setup#MongoDB]]. |
-| `Error: connect ECONNREFUSED 127.0.0.1:5432` | You don't have Postgres running. | See [[Dev setup#Postgres]]. |
+| `error: database "cyf" does not exist` | You're using Postgres on localhost (not via `DATABASE_URL`) but haven't created the appropriate database. | Run `createdb cyf` (if you're using Docker you may need to set some options, see [[Dev setup#postgres]]). |
+| `Error: connect ECONNREFUSED 127.0.0.1:5432` | You don't have Postgres running. | See [[Dev setup#postgres]]. |
+| `TypeError: Invalid URL` | If it's coming from `node_modules/pg-connection-string/` via `server/db.js`, your `dbUrl` is incorrect. | See [[Dev setup#postgres]]. |
 | `error: password authentication failed for user <user>` or `error: 	Error: SASL: SCRAM-SERVER-FIRST-MESSAGE: client password must be a string` | If you're using e.g. Docker to run Postgres, you may need to provide a username and password. | See [[Dev setup#Postgres]]. |
 | `Module not found: Error: Can't resolve './path/to/File' in 'path/to/starter-kit/client/src'` | You're trying to import a non-`.js` file without an explicit extension. | See [[JSX file extension]] |
 | `Module parse failed: Unexpected token` | You're trying to import a file containing unsupported syntax. | See [[JSX file extension]] |
