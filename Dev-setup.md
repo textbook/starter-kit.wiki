@@ -6,7 +6,7 @@ You can check your current versions of these tools with `node --version` and `np
 
 ### OS
 
-The automated testing all takes place in Ubuntu 22.04, but other Linux versions should be fine and macOS (note Macs with Apple silicon require Node 16+) and Windows should both work too.
+The automated testing all takes place in Ubuntu 22.04 and Windows Server 2022, but other Linux versions and macOS should work too.
 
 ### Optional
 
