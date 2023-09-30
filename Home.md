@@ -16,7 +16,7 @@ If you're here because you've got an error, maybe it's one of the following:
 | Error | Reason | Solution |
 |---|---|---|
 | `<number> <level> severity vulnerabilities` `To address issues that do not require attention...` | Some security vulnerabilities have been reported within your dependencies | You may be able to install fixed versions, see [[Dependencies#audit]] |
-| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node: 16 (NPM 8), 18 (NPM 8/9) and 20 (NPM 9) | See [[Dev setup#Requirements]] |
+| `npm ERR! code EBADENGINE`, `npm ERR! engine Unsupported engine` | This starter kit is tested and supported on the current LTS versions of Node: 18 (NPM 8/9) and 20 (NPM 9) | See [[Dev setup#Requirements]] |
 | `npm WARN read-shrinkwrap This version of npm is compatible with lockfileVersion@1, but package-lock.json was generated for lockfileVersion@2. I'll try to do my best with it!` | You're using a v2 `package-lock.json` with NPM 6 | Use consistent versions of NPM, see [[Dev setup#Lockfile versions]] |
 | `npm ERR! Cannot read property '@babel/runtime' of undefined` | You're using a v3 `package-lock.json` with NPM 6 | Use consistent versions of NPM, see [[Dev setup#Lockfile versions]] |
 | `sh: <package>: command not found` or `<package> is not recognized as an internal or external command, operable program or batch file` (usually `<package>` will be `concurrently` or `rimraf`) | The required dependencies are not installed. | See [[Dev setup#Installation]] |
