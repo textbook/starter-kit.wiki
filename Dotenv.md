@@ -44,11 +44,11 @@ You can still use the `REACT_APP_` (or another prefix) convention if you want to
 const prefix = "REACT_APP_";
 
 const varsToDefine = Object
-	.keys(process.env)
-	.filter((key) => key.startsWith(prefix))
-        .reduce((env, key) => ({
+	.entries(process.env)
+	.filter(([key]) => key.startsWith(prefix))
+        .reduce((env, [key, value]) => ({
                 ...env,
-		[`process.env.${key.slice(prefix.length)}`]: JSON.stringify(process.env[key]),
+		[`process.env.${key.slice(prefix.length)}`]: JSON.stringify(value),
 	}), {});
 ```
 
