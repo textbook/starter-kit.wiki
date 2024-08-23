@@ -1,4 +1,4 @@
-The following table summarises the main changes between v1 and v2.
+The main entrypoint scripts for development and use (`dev`, `e2e`, `lint`, `test`, `serve`) have deliberately remained the same, but some of the underlying details have changed. The following table summarises the main changes between v1 and v2.
 
 | What | Why | Notes |
 |---|---|---|
@@ -9,7 +9,7 @@ The following table summarises the main changes between v1 and v2.
 | Server transpiling no longer happens | Node 20+ JS [syntax support][node-green] is now good enough it's not really needed | `dist/` directory is gone, everything now runs from `api/` in production mode |
 | Global test watching has been dropped | No longer using Jest for everything | Use `npm --workspace {api-or-web} run test:watch` to run one or the other in watch mode |
 | Content Security Policy has been disabled by default | It caused a disproportionate amount of confusion | Update [`configuredHelmet`](https://github.com/textbook/starter-kit/blob/5c297c0c0f561cf118fa9cfc5b885fff094c9301/api/utils/middleware.js#L36) as needed, according to [the docs](https://helmetjs.github.io/) |
-| E2E tests migrated from Cypress to Playwright |  (see Cypress's [trade offs][cypress-trade-offs]) | Feel free to switch back by updating the content of `e2e/` |
+| E2E tests migrated from Cypress to Playwright | Partly experimenting with new tools, partly to avoid some of the limitations of Cypress (see Cypress's [trade offs][cypress-trade-offs]) | - |
 | Postgres database/migration support is now in the core | Most apps will need a DB, this now shows all the moving parts needed | - |
 
 [cypress-trade-offs]: https://docs.cypress.io/guides/references/trade-offs
