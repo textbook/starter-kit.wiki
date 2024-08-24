@@ -26,7 +26,7 @@ The automated testing all takes place in Ubuntu and Windows Server, but other Li
 
     > **Note**: even if you've deployed to Render or similar, I'd suggest setting up a _separate_ database for local development (otherwise any errors or experiments in your local development can impact your production deployment and the rest of your team).
 
- 1. Create a `.env` file in the root of the repository for any environment variables you'll need (see [[Dotenv]]). Start by setting your DB connection string and enabling extra logging to help develop and debug:
+ 1. Create a `.env` file in the root of the repository for any environment variables you'll need. Start by setting your DB connection string and enabling extra logging to help develop and debug:
 
     ```bash
     DATABASE_URL=<...>
