@@ -40,3 +40,4 @@ If you're here because you've got an error, maybe it's one of the following:
 
   [1]: https://github.com/CodeYourFuture/cyf-final-project-starter-kit
   [2]: https://github.com/textbook/starter-kit/issues/new/choose
+  [3]: https://codeyourfuture.slack.com/archives/C021ATWS9A5
