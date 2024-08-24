@@ -17,7 +17,7 @@ Using a proxy like this gives us *development-production parity*; we don't to ad
 
 ### Development request lifecycle
 
-The diagram below shows what happens when a page gets loaded in [[Architecture#Development Mode]]:
+The diagram below shows what happens when a page gets loaded in [[v1 Architecture#Development Mode]]:
 
 ```mermaid
 sequenceDiagram
@@ -56,7 +56,7 @@ This usage of `build` and `start` is to match the buildpack process used by e.g.
 
 ### Production request lifecycle
 
-The diagram below shows what happens when a page gets loaded in [[Architecture#Production Mode]]: 
+The diagram below shows what happens when a page gets loaded in [[v1 Architecture#Production Mode]]: 
 
 ```mermaid
 sequenceDiagram
