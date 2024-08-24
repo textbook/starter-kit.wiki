@@ -83,7 +83,7 @@ There are various ways ways to solve this, either:
 
     Per [the Express docs](https://expressjs.com/en/guide/error-handling.html), Express 5 will deal with rejected promises from `async` route handlers for you, at which point you'll be able to unwrap your handlers and delete the `asyncHandler` function.
 
-In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[Structure]], which will log the error to the server console and respond 500 Internal Server Error to the client.
+In all cases, calling `next(err)` will let other middleware handle the error for you - by default, it will fall through to the `logErrors` middleware described in [[v1 Structure]], which will log the error to the server console and respond 500 Internal Server Error to the client.
 
 ### Specific responses
 
