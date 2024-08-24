@@ -41,7 +41,7 @@ For deployment to [Heroku](https://www.heroku.com/), you can add the following `
 	"name": "Starter Kit",
 	"description": "Starter kit for full-stack JavaScript projects",
 	"stack": "heroku-24",
-	"addons": ["heroku-postgresql:mini"],
+	"addons": ["heroku-postgresql:essential-0"],
 	"buildpacks": ["heroku/nodejs"],
 	"env": {
 		"LOG_LEVEL": {
