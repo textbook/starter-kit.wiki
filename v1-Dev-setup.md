@@ -37,17 +37,17 @@ The following global tools are not required but can help to simplify development
 
  1. Install the dependencies by running `npm install`; this will create a `node_modules/` directory and fill it with the requirements specified in `package.json` and `package-lock.json`.
 
- 1. Create a `.env` file in the root of the repository for any environment variables you'll need (see [[Dotenv]]). Start with enabling extra logging to help develop and debug:
+ 1. Create a `.env` file in the root of the repository for any environment variables you'll need (see [[v1 Dotenv]]). Start with enabling extra logging to help develop and debug:
 
     ```bash
     LOG_LEVEL=debug
     ```
 
- 1. _[If you're using the CYF Postgres version]_ Set up a database and configure the app to connect to it, see [[Dev setup#Databases]]
+ 1. _[If you're using the CYF Postgres version]_ Set up a database and configure the app to connect to it, see [[v1 Dev setup#Databases]]
 
     > **Note**: even if you've deployed to Render or similar, I'd suggest setting up a _separate_ database for local development (otherwise any errors or experiments in your local development can impact your production deployment and the rest of your team).
 
- 1. Run the app using either `npm run dev` (developer mode, with watching/reloading of your code as you make changes) or `npm run serve` (production mode, to check what will actually get deployed) - see [[Scripts]] for more details.
+ 1. Run the app using either `npm run dev` (developer mode, with watching/reloading of your code as you make changes) or `npm run serve` (production mode, to check what will actually get deployed) - see [[v1 Scripts]] for more details.
 
  1. While one of those two scripts is running, visit <http://localhost:3000> to see the app:
 
@@ -55,7 +55,7 @@ The following global tools are not required but can help to simplify development
 
     If you see any errors, or the site doesn't look like the image above, check out [[Home#Common errors]].
 
- 1. Now that you're up and running, see [[Structure]] to get an idea of the layout of the kit and where to start putting your code.
+ 1. Now that you're up and running, see [[v1 Structure]] to get an idea of the layout of the kit and where to start putting your code.
 
   [1]: https://user-images.githubusercontent.com/785939/117134566-a551bc00-ad9d-11eb-9db3-c1cfbcfed715.png
 
@@ -71,7 +71,7 @@ By default the app tries to connect to `postgres://localhost:5432/cyf`, or this 
 - the single `DATABASE_URL` environment variable (which e.g. Heroku sets automatically); or
 - any or all of the separate `DB_HOST`, `DB_NAME`, `DB_PASS` (or `DB_PASSWORD`), `DB_PORT` and `DB_USER` (or `DB_USERNAME`) environment variables.
 
-These variables can be set in the `.env` file in the repository root, see [[Dotenv]]. You can see configuration and connection data (or edit it if needed) in `server/db.js` and `server/utils/config.js`.
+These variables can be set in the `.env` file in the repository root, see [[v1 Dotenv]]. You can see configuration and connection data (or edit it if needed) in `server/db.js` and `server/utils/config.js`.
 
 > ⚠️ **Do not** include credentials (usernames, passwords, etc.) in your source code. Store them only in `.env`, which is excluded from git tracking, for local development, and look up how to set real environment variables in your deployment environment (e.g. [Heroku](https://devcenter.heroku.com/articles/config-vars), [Render](https://render.com/docs/configure-environment-variables), ...) for production.
 
