@@ -40,7 +40,7 @@ For deployment to [Heroku](https://www.heroku.com/), you can add the following `
 {
 	"name": "Starter Kit",
 	"description": "Starter kit for full-stack JavaScript projects",
-	"stack": "heroku-22",
+	"stack": "heroku-24",
 	"addons": ["heroku-postgresql:mini"],
 	"buildpacks": ["heroku/nodejs"],
 	"env": {
