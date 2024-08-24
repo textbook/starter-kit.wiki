@@ -5,13 +5,13 @@ This walks you through implementing a full-stack feature in the [CYF Postgres ve
 - Follow the instructions in the `./README.md` to create a team repository and deploy it to Render.
 - Once you've deployed successfully, update the **About** settings on the repo homepage to include the deployed app URL (by default it will be something like `https://starter-kit-[stuff].onrender.com`) as the "Website".
 - Use [a pinned message or bookmarks][slack-pin-bookmark] in your team Slack channel to share the links to the repository and the deployed app.
-- Follow the instructions in [[Dev-setup#installation]] to create a local development environment.
+- Follow the instructions in [[v1 Dev setup#installation]] to create a local development environment.
 
 ### Deployment details
 
 The default deployment described in the `./README.md` is to Render, using a "blueprint" (see `./render.yaml`). This implements the ["Infrastructure as Code"][iac] pattern, it describes the two "resources" required to run the system:
 
-- the application itself (with the Express backend serving the React client - see [[Architecture#production-mode]]); and
+- the application itself (with the Express backend serving the React client - see [[v1 Architecture#production-mode]]); and
 - a Postgres database ([free tier][pg-free]);
 
 and configures them to talk to each other. The overall system therefore looks like this:
