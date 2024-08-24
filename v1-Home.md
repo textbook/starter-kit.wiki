@@ -1,3 +1,16 @@
+Welcome to the `starter-kit` wiki! If you're new to this kit, you might find the following pages useful to get a high-level idea of how it fits together:
+
+- [[v1 Structure]]
+- [[v1 Architecture]]
+
+or if you just want to get going:
+
+- [[v1 Dev setup#Installation]]
+- [[v1 Tutorial-‐-a-full-stack-feature]]
+
+If you're a Code Your Future trainee or instructor, there's a channel on the CYF Slack for discussion, feedback or questions: [`#cyf-full-stack-starter-kit`][3] (but please do read the material here first!)
+
+### Common errors
 If you're here because you've got an error, maybe it's one of the following:
 
 | Error | Reason | Solution |
