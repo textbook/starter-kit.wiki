@@ -2,9 +2,9 @@
 
 Various scripts are provided in the package file, but many are helpers for other scripts; here are the ones you'll commonly use:
 
-- `dev`: starts the frontend and backend in dev mode, with file watching (note that the backend runs on port 3100, and the frontend is proxied to it - see [[Architecture#Development Mode]]).
+- `dev`: starts the frontend and backend in dev mode, with file watching (note that the backend runs on port 3100, and the frontend is proxied to it - see [[v1 Architecture#Development Mode]]).
 - `lint`: runs ESLint against all the JavaScript in the project.
-- `serve`: builds and starts the app in production mode (see [[Architecture#Production Mode]]) locally.
+- `serve`: builds and starts the app in production mode (see [[v1 Architecture#Production Mode]]) locally.
 
 
 **Note** that `npm [run] start` is designed for production use (in e.g. Heroku), so will likely **not** do what you expect if you run it locally; it may run older code, or you may see an error like:
@@ -58,7 +58,7 @@ SyntaxError: Cannot use import statement outside a module
     at internal/main/run_main_module.js:17:47
 ```
 
-The code needs to be built before being started - that happens automatically in e.g. Heroku, and is what `npm run serve` does for you (see [[Architecture#Production Mode]]).
+The code needs to be built before being started - that happens automatically in e.g. Heroku, and is what `npm run serve` does for you (see [[v1 Architecture#Production Mode]]).
 
 ## Full version
 
