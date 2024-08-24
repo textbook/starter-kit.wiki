@@ -52,7 +52,12 @@ For deployment to [Heroku](https://www.heroku.com/), you can add the following `
 	"success_url": "/"
 }
 ```
+and create a `Procfile` containing:
 
+```yaml
+release: npm run migration up
+web: node ./api/server.js
+```
 ## Render
 
 For deployment to [Render](https://render.com/), you will need a `render.yaml` like the following:
