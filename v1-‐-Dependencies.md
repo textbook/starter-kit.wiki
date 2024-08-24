@@ -43,7 +43,7 @@ a different dependency.
 Run `npm audit` for details.
 ```
 
-Many of the dependencies are only used during development, and not exposed to any end-user inputs, so aren't such a big deal (see e.g. [facebook/create-react-app#11174](https://github.com/facebook/create-react-app/issues/11174) for more discussion). To focus on the ones that _are_ used at runtime (assuming you've categorised any new dependencies appropriately, see [[v1 - Dependencies#new-dependencies]]), which is where the greatest risk lies, omit the development dependencies from the audit report:
+Many of the dependencies are only used during development, and not exposed to any end-user inputs, so aren't such a big deal (see e.g. [facebook/create-react-app#11174](https://github.com/facebook/create-react-app/issues/11174) for more discussion). To focus on the ones that _are_ used at runtime (assuming you've categorised any new dependencies appropriately, see [[v1-%u2010-Dependencies#new-dependencies]]), which is where the greatest risk lies, omit the development dependencies from the audit report:
 
 ```
 $ npm audit --omit=dev
