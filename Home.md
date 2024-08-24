@@ -1,3 +1,5 @@
+> **Note** if you're using v1 of the starter kit (i.e. you have `client/` and `server/` directories rather than `api/` and `web/`, see [[v1 Home]].
+
 Welcome to the `starter-kit` wiki! If you're new to this kit, you might find the following pages useful to get a high-level idea of how it fits together:
 
 - [[Structure]]
