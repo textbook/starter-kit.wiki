@@ -47,7 +47,7 @@ The automated testing all takes place in Ubuntu and Windows Server, but other Li
 
 You'll need to supply a database for the app to use on startup. The app tries to connect to the database specified by the `DATABASE_URL` environment variable (which e.g. Heroku sets automatically).
 
-This variable can be set in the `.env` file in the repository root, see [[Dotenv]]. You can see configuration and connection data (or edit it if needed) in `api/db.js` and `api/utils/config.js`.
+This variable can be set in the `.env` file in the repository root. You can see configuration and connection data (or edit it if needed) in `api/db.js` and `api/utils/config.js`.
 
 > ⚠️ **Do not** include credentials (usernames, passwords, etc.) in your source code. Store them only in `.env`, which is excluded from git tracking, for local development, and look up how to set real environment variables in your deployment environment (e.g. [Heroku](https://devcenter.heroku.com/articles/config-vars), [Render](https://render.com/docs/configure-environment-variables), ...) for production.
 
