@@ -52,6 +52,7 @@ For deployment to [Heroku](https://www.heroku.com/), you can add the following `
 	"success_url": "/"
 }
 ```
+Once you've committed and pushed that file, visit `https://www.heroku.com/deploy?template=https://github.com/<owner>/<repo>` to deploy.
 ## Render
 
 For deployment to [Render](https://render.com/), you will need a `render.yaml` like the following:
