@@ -34,12 +34,12 @@ automatic_scaling:
 
 ## Heroku
 
-For deployment to [Heroku](https://www.heroku.com/), you can add the following `app.json`:
+For deployment to [Heroku](https://www.heroku.com/), you can add the following `app.json` (**note**: uses free dyno but requires $5/mo for the DB):
 
 ```json
 {
-	"name": "Starter Kit",
-	"description": "Starter kit for full-stack JavaScript projects",
+	"name": "<name>",
+	"description": "<description>",
 	"stack": "heroku-24",
 	"addons": ["heroku-postgresql:essential-0"],
 	"buildpacks": ["heroku/nodejs"],
@@ -52,7 +52,9 @@ For deployment to [Heroku](https://www.heroku.com/), you can add the following `
 	"success_url": "/"
 }
 ```
+
 Once you've committed and pushed that file, visit `https://www.heroku.com/deploy?template=https://github.com/<owner>/<repo>` to deploy.
+
 ## Render
 
 For deployment to [Render](https://render.com/), you will need a `render.yaml` like the following:
