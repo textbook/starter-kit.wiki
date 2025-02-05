@@ -2,10 +2,14 @@ Various scripts are provided in the package file, but many are helpers for other
 
 - `dev`: starts the frontend and backend in dev mode, with file watching (note that the backend runs on port 3100, and the frontend is proxied to it - see [[Architecture#Development Mode]]).
 - `e2e`: builds and starts the app in production mode and runs the Playwright tests against it.
-- `lint`: runs ESLint against all the JavaScript in the project.
+  - `e2e:dev`: builds and starts the app in dev mode and runs the Playwright tests against it.
+- `lint`: runs ESLint and Prettier against all the relevant files in the project.
+  - `format`: reformats the code with Prettier.
+  - `lint:fix`: attempts to fix all ESLint and Prettier violations.
 - `serve`: builds and starts the app in production mode (see [[Architecture#Production Mode]]) locally.
-- `ship`: runs lint, then test, then e2e; ideal before a git push.
-- `test`: runs the unit and integration tests in `api/` and `web/`.
+- `ship`: runs `lint`, then `test`, then `e2e`; ideal before a `git push`.
+- `test`: runs the unit and integration tests.
+  - `test:cover`: runs the tests and outputs coverage data.
 
 **Note** that `npm [run] start` is designed for production use (in e.g. Heroku), so will likely **not** do what you expect if you run it locally; it may run older code, or you may see an error like:
 
