@@ -22,11 +22,9 @@ When adding a new dependency, classify it as follows:
 | Client only | `npm install --workspace web <thing>`<br>_(examples: React, React Router)_ | `npm install --save-dev --workspace web <thing>`<br>_(examples: Vite(st), Testing Library)_ |
 | E2E tests only | _N/A_ | `npm install --save-dev --workspace e2e <thing>`<br>_(examples: Playwright)_ |
 | Server only | `npm install --workspace api <thing>`<br>_(examples: Express, Morgan)_ | `npm install --save-dev --workspace api <thing>`<br>_(examples: Jest, SuperTest)_ |
-| Two or more workspaces | `npm install --workspace api --workspace web <thing>`<sup>1</sup> | `npm install --save-dev <thing>`<br>_(examples: Concurrently, ESLint)_ |
+| Two or more workspaces | `npm install --workspace api --workspace web <thing>` | `npm install --save-dev <thing>`<br>_(examples: Concurrently, ESLint)_ |
 
 If you're not sure whether something is needed at runtime or not, consider: will you be importing it in a _non_-`.test` file?
-
-<sup>1</sup> Avoid installing non-dev dependencies in the root `package.json`, or you'll need to add [`--include-workspace-root`](https://docs.npmjs.com/cli/v10/commands/npm-install#include-workspace-root) for the installations in the `Dockerfile`.
 
 ## Audit
 
