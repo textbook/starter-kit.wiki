@@ -19,7 +19,7 @@ When adding a new dependency, classify it as follows:
 
 | Needed by | At runtime | During development |
 |---|---|---|
-| Client only | `npm install --workspace web <thing>`<br>_(examples: React, React Router)_ | `npm install --save-dev --workspace web <thing>`<br>_(examples: Vite(st), Testing Library)_ |
+| Client only | `npm install --workspace web <thing>`<br>_(examples: React, React Router)_ | `npm install --save-dev --workspace web <thing>`<br>_(examples: React Testing Library)_ |
 | E2E tests only | _N/A_ | `npm install --save-dev --workspace e2e <thing>`<br>_(examples: Playwright)_ |
 | Server only | `npm install --workspace api <thing>`<br>_(examples: Express, Morgan)_ | `npm install --save-dev --workspace api <thing>`<br>_(examples: Jest, SuperTest)_ |
 | Two or more workspaces | `npm install <thing>` | `npm install --save-dev <thing>`<br>_(examples: Concurrently, ESLint)_ |
