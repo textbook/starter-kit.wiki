@@ -99,21 +99,12 @@ and use the router:
 For consistency between production and development mode the Vite dev server should proxy `/docs` to the server alongside `/api` and `/healthz`; update `web/vite.config.js` as follows:
 
 ```diff
-+ const apiEndpoints = ["/api", "/docs", "/healthz"];
-  const apiPort = process.env.API_PORT ?? "3100";
+  const proxy = Object.fromEntries(
+- 	["/api", "/healthz"].map((path) => [
++ 	["/api", "/docs", "/healthz"].map((path) => [
+		path,
 ```
-```diff
-        server: {
-                port: process.env.PORT,
--               proxy: {
--                       "/api": `http://localhost:${apiPort}`,
--                       "/healthz": `http://localhost:${apiPort}`,
--               },
-+               proxy: Object.fromEntries(
-+                       apiEndpoints.map((endpoint) => [endpoint, `http://localhost:${apiPort}`]),
-+               ),
-        },
-```
+
 
 ## Usage
 
