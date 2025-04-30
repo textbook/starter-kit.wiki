@@ -10,6 +10,8 @@ Various scripts are provided in the package file, but many are helpers for other
 - `ship`: runs `lint`, then `test`, then `e2e`; ideal before a `git push`.
 - `test`: runs the unit and integration tests.
   - `test:cover`: runs the tests and outputs coverage data.
+  - `test:watch`: runs the relevant tests and watches for file changes to re-run them.
+  - **Note**: you can select only `api/` or `web/` with the `--project` flag, e.g. `npm run test:watch -- --project web`
 
 **Note** that `npm [run] start` is designed for production use (in e.g. Heroku), so will likely **not** do what you expect if you run it locally; it may run older code, or you may see an error like:
 
